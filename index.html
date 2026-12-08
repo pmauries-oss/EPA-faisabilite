@@ -1,767 +1,698 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Faisabilité EPA</title>
-<link rel="manifest" href="manifest.json?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjI1NGQ3MmFlLTUyYzAtNDU3Mi05MTNjLWMzY2M4ZDdkMjU4MwAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNonOLhQ69zkggh3VVpnpbcGQAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6YjBmOGYzNzctNmY4Zi00ZmM0LTgwNDYtMTgzNzZiN2M0MmRlbHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaJ41VuZ20Ym8+xWy3v9VLKEAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYICKOY7bc5Irux73wbFI4XqC+yt4v/Uo/sdpDgDauIVElpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2ifZlmm2JDlRe4+E0c+KlpQAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggAQlI2JkjNunvR2Gaju0rau3VuOC1p/crJ3f7mZRM5yNkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYToyNTRkNzJhZS01MmMwLTQ1NzItOTEzYy1jM2NjOGQ3ZDI1ODMvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDo1MGM1YjM3Mi0zZmRiLTQwODctOTYxMS0zODkzZWQzM2Q1NDNyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggIo5jttzkiu7HvfBsUjheoL7K3i/9Sj+x2kOANq4hUSWiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIOcm287aTsVDEQUIZP8UbiOGM/uMz4HtljbF5Y6Sj5PIomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIGi46aIu6U8Q/nktyvrz+TovQImW0fpOl4/EHiTIdrrqdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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">
-<meta name="theme-color" content="#c8102e">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Faisabilité EPA – EP L32XS</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="EPA">
+<meta name="theme-color" content="#0f1a3a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{--bg:#f4f5f7;--card:#fff;--ink:#1b1f24;--mute:#5f6873;--line:#d9dde3;--red:#c8102e;--ok:#1a7f37;--warn:#b26a00;--ko:#c8102e}
-@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1c1f24;--ink:#e8eaed;--mute:#9aa3ad;--line:#2e333a;--ok:#3fb950;--warn:#e3a008;--ko:#ff5c6c}}
-*{box-sizing:border-box}
-body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--red);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-header h1{font-size:17px;margin:0}
-header small{opacity:.85}
-main{max-width:900px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
-.card h2{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:0 0 8px}
-#map{height:340px;border-radius:10px;border:1px solid var(--line)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
-button.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
-button.on{outline:2px solid var(--red)}
-label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute);flex:1 1 130px}
-input,select{font:inherit;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
-.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px}
-.kv div{background:var(--bg);border-radius:8px;padding:6px 8px}
-.kv b{display:block;font-size:17px}
-.kv span{font-size:12px;color:var(--mute)}
-#verdict{font-size:22px;font-weight:800;padding:14px;border-radius:10px;text-align:center;color:#fff;background:var(--mute)}
-#verdict.ok{background:var(--ok)}#verdict.warn{background:var(--warn)}#verdict.ko{background:var(--ko)}
-#verdict small{display:block;font-size:14px;font-weight:600;opacity:.95}
-#reasons{margin:8px 0 0;padding-left:18px}
-#reasons li{margin:3px 0}
-#side{width:100%;height:auto;background:var(--bg);border-radius:10px;margin-top:10px}
-.hint{font-size:12px;color:var(--mute)}
-details summary{cursor:pointer;font-weight:600}
-table{border-collapse:collapse;width:100%;font-size:13px}
-td,th{border-bottom:1px solid var(--line);padding:4px;text-align:center}
-.tok{color:var(--ok);font-weight:700}.twarn{color:var(--warn);font-weight:700}.tko{color:var(--ko);font-weight:700}
+:root{--bg:#0f1218;--card:#1a1f27;--line:#2c333d;--txt:#eef1f4;--mut:#9aa4b1;--navy:#0f1a3a;--red:#d32f2f;--ok:#2e9e5b;--warn:#e0a21b;--ko:#c62828}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{background:var(--navy);padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;position:sticky;top:0;z-index:1000;border-bottom:3px solid var(--red)}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header h1{margin:0;font-size:18px;letter-spacing:.03em}
+header p{margin:2px 0 0;font-size:12.5px;opacity:.8}
+#mini{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px}
+#mini span{background:#ffffff1a;padding:3px 8px;border-radius:12px}
+#mini span.ok{background:var(--ok)}#mini span.ko{background:var(--ko)}#mini span.warn{background:var(--warn);color:#111}
+.reset{background:transparent;border:1px solid #ffffff55;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px}
+main{padding:12px 12px calc(env(safe-area-inset-bottom) + 24px);max-width:760px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;display:flex;align-items:center;gap:8px}
+.card h2 .num{background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.card h2 .st{margin-left:auto;font-size:12px}
+label.l{display:block;font-size:13px;color:var(--mut);margin:12px 0 6px}
+.row{display:flex;gap:8px;align-items:center}
+input[type=number]{width:100%;font-size:22px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0e13;color:var(--txt)}
+.unit{font-size:18px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{flex:1 0 auto;min-width:44px;padding:10px 8px;border-radius:10px;border:1px solid var(--line);background:#0b0e13;color:var(--txt);font-size:15px;text-align:center;cursor:pointer}
+.chip.on{background:var(--red);border-color:var(--red);font-weight:700}
+.chip:disabled{opacity:.35}
+.chip.big{flex:1 1 45%;text-align:left;padding:10px 12px}
+.chip.big small{display:block;font-size:12px;font-weight:400;opacity:.8}
+.res{border-radius:12px;padding:12px;margin-bottom:8px;border:2px solid var(--line);background:#0b0e13;cursor:pointer}
+.res.sel{border-color:#fff}
+.res .t{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.res .n{font-weight:700}
+.badge{font-size:12px;font-weight:700;padding:4px 8px;border-radius:20px;white-space:nowrap}
+.b-ok{background:var(--ok)}.b-ko{background:var(--ko)}.b-warn{background:var(--warn);color:#111}.b-info{background:#3a4552}
+.res .v{font-size:22px;font-weight:700;margin-top:6px}
+.res .v small{font-size:13px;font-weight:400;color:var(--mut)}
+.res .s{font-size:13px;color:var(--mut);margin-top:4px}
+.res .tip{font-size:13px;color:#ffd36b;margin-top:4px}
+.bar{position:relative;height:10px;background:#2a3038;border-radius:6px;margin-top:8px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;background:var(--ok);opacity:.85}
+.bar u{position:absolute;top:0;bottom:0;background:var(--warn);opacity:.6}
+.bar b{position:absolute;top:-3px;bottom:-3px;width:3px;background:#fff}
+#map{height:340px;border-radius:10px;margin-top:8px}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn{flex:1;padding:11px 8px;border-radius:10px;border:1px solid var(--line);background:#26303a;color:var(--txt);font-size:14px;cursor:pointer}
+.btn.on{background:var(--red);border-color:var(--red)}
+select{width:100%;font-size:15px;padding:10px;border-radius:10px;background:#0b0e13;color:var(--txt);border:1px solid var(--line)}
+.note{font-size:12.5px;color:var(--mut)}
+.mdist{font-size:18px;font-weight:700;margin-top:8px}
+.env h3{font-size:13px;color:var(--mut);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.ei{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.ei .lab{flex:1;font-size:15px}
+.ei .lab small{display:block;color:var(--mut);font-size:12px}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex-shrink:0}
+.seg button{border:0;background:#0b0e13;color:var(--txt);padding:8px 10px;font-size:13px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on.g{background:var(--ok)}.seg button.on.w{background:var(--warn);color:#111}.seg button.on.r{background:var(--ko)}
+.bld{background:#0b0e13;border:1px solid #ffd36b66;border-radius:10px;padding:10px;margin-top:10px;font-size:14px}
+.verdict{border-radius:14px;padding:16px;text-align:center}
+.verdict .big{font-size:30px;font-weight:800;letter-spacing:.05em}
+.verdict.oui{background:var(--ok)}.verdict.res{background:var(--warn);color:#111}.verdict.non{background:var(--ko)}.verdict.att{background:#3a4552}
+.vlist{text-align:left;margin:10px 0 0;padding-left:18px;font-size:14px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sum div{background:#0b0e13;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.sum div b{display:block;font-size:20px}
+.sum div span{font-size:12px;color:var(--mut);text-transform:uppercase}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.tbl td{padding:4px 6px;border-top:1px solid var(--line)}
+.tbl td:last-child{text-align:right;font-weight:700}
+
+.tabs{display:flex;gap:4px;overflow-x:auto;margin:12px 0 8px;-webkit-overflow-scrolling:touch}
+.tabs button{flex:0 0 auto;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0b0e13;color:var(--txt);font-size:13px}
+.tabs button.on{background:#fff;color:#111;font-weight:700}
+.abq{width:100%;border-collapse:separate;border-spacing:2px;font-size:14px;text-align:center;font-weight:700}
+.abq th{background:#3b4150;color:#fff;font-size:11px;padding:5px 2px;font-weight:600}
+.abq th.ch{background:#2f6b2f}
+.abq td{padding:7px 2px;color:#111;border-radius:3px}
+.abq td.et{color:#fff}
+.abq td.x{background:#e8e8e8!important;color:#777}
+.abq tr.hl td{outline:2px solid #fff;outline-offset:-1px}
+.abq th.hl{background:#fff;color:#111}
+.abq td.pick{outline:4px solid #ffd400!important;outline-offset:-2px;background:#fff59d!important;font-size:16px}
+.abq td.dim{opacity:.55}
+.abqT{background:#7a7f87;color:#fff;font-weight:700;text-align:center;padding:8px;border-radius:6px 6px 0 0;margin-top:4px;font-size:14px}
+.abqN{font-size:12px;font-style:italic;color:var(--mut);margin-top:4px}
 </style>
 </head>
 <body>
 <header>
-  <div><h1>Faisabilité dressage EPA</h1><small>EP L32A-XS Seyssinet — diagramme de portée</small></div>
-  <button id="btnGps" class="primary">📍 Me localiser</button>
+  <div class="top">
+    <div><h1>PHASE D'ANALYSE · EPA</h1><p>EP L32XS Vienne</p></div>
+    <button class="reset" id="reset">Nouvelle analyse</button>
+  </div>
+  <div id="mini"></div>
 </header>
 <main>
 
+<!-- 1 HAUTEUR -->
 <section class="card">
-  <h2>1 · Carte</h2>
-  <div class="row" style="margin-bottom:8px">
-    <button id="modeLadder">🚒 Placer l'échelle</button>
-    <button id="modeTarget" class="on">🎯 Placer la cible</button>
-    <button id="modeObst">⚡ Placer un obstacle</button>
-    <button id="layerBtn">🛰️ Photo</button>
-    <button id="btnProp" class="primary">📍 Proposer l'emplacement</button>
+  <h2><span class="num">1</span>Hauteur<span class="st" id="st1"></span></h2>
+  <div class="row"><input id="h" type="number" inputmode="decimal" min="0" max="30" step="0.5" placeholder="à évaluer sur place"><span class="unit">m</span></div>
+  <label class="l">ou étage (3 m par étage)</label>
+  <div class="chips" id="etages"></div>
+  <button class="btn" id="bVisee" style="width:100%;margin-top:10px">📷 Mesurer la hauteur par visée</button>
+  <div id="bldBox"></div>
+  <p class="note" style="margin-bottom:0">Astuce : touchez la façade sur la carte (étape 3), l'appli propose la hauteur du bâtiment.</p>
+</section>
+
+<!-- 2 MISSION -->
+<section class="card">
+  <h2><span class="num">2</span>Mission<span class="st" id="st2"></span></h2>
+  <div class="chips" id="missions"></div>
+  <label class="l">Personnes en plateforme</label>
+  <div class="chips" id="pers"></div>
+  <label class="l">Appui (fonction « 0 homme » au poste tourelle)</label>
+  <div class="chips" id="appui"></div>
+  <p class="note" id="appuiNote"></p>
+  <p class="note" id="lanceNote" style="display:none;color:#ffd36b">Lance en eau ≈ 200 kg, comptée comme 2 personnes : 3 h + lance → colonne 5h de l'abaque. Pas de lance en face arrière.</p>
+</section>
+
+<!-- 3 PORTÉE -->
+<section class="card">
+  <h2><span class="num">3</span>Portée<span class="st" id="st3"></span></h2>
+  <p class="note" style="margin-top:0">Du stabilisateur à l'aplomb de la plateforme. Onglet Abaque : lecture comme sur l'engin (ligne = hauteur, colonne = charge, case jaune = portée). Onglet Synthèse : les 5 configurations comparées avec la distance mesurée.</p>
+  <label class="l">Distance engin ↔ aplomb (décamètre ou carte)</label>
+  <div class="row"><input id="d" type="number" inputmode="decimal" min="0" step="0.1" placeholder="optionnel"><span class="unit">m</span></div>
+  <label class="l">Distance mesurée depuis</label>
+  <div class="chips" id="refs"></div>
+  <div class="btns" style="margin-top:14px">
+    <button class="btn on" id="vAbq">📋 Abaque</button>
+    <button class="btn" id="vSyn">📊 Synthèse 5 configs</button>
   </div>
+  <div id="pAbq"><div class="tabs" id="tabs"></div><div id="abaque"></div></div>
+  <div id="pSyn" style="display:none;margin-top:12px"><div id="out"></div></div>
+
+  <label class="l">Carte – mesure sur place</label>
+  <div class="btns">
+    <button class="btn" id="bGps">📍 Ma position = engin</button>
+    <button class="btn on" id="bTgt">🎯 Toucher = cible</button>
+    <button class="btn" id="bEng">🚒 Toucher = engin</button>
+  </div>
+  <button class="btn" id="bProp" style="width:100%;margin-top:6px">🧭 Proposer l'emplacement de l'engin</button>
   <div id="map"></div>
-  <p id="propInfo" style="margin:8px 0 0;font-size:14px"></p>
-  <p class="hint" id="gpsInfo">Le 🚒 représente l'<b>axe de la tourelle</b>. Placez-le avec le GPS ou en touchant la carte, puis touchez le point visé sur la façade. Les marqueurs sont déplaçables. Les cercles montrent la zone de stationnement possible (portée mini / maxi depuis l'axe).</p>
+  <p class="note" id="propInfo" style="font-size:14px;color:var(--txt)"></p>
+  <div class="mdist" id="mdist">—</div>
+  <p class="note">Anneau autour de la cible pour la configuration retenue : rouge = trop près, vert = zone de travail, orange = gain en appui. Lignes électriques : violet = HTB, orange = HTA, jaune pointillé = BT. Précision GPS de quelques mètres : confirmer au décamètre.</p>
 </section>
 
+<!-- 4 ENVIRONNEMENT -->
+<section class="card env">
+  <h2><span class="num">4</span>Environnement<span class="st" id="st4"></span></h2>
+  <div id="envList"></div>
+  <div id="lignesBox" style="display:none">
+    <label class="l">Tension de la ligne → distance mini (notice)</label>
+    <table class="tbl">
+      <tr><td>jusqu'à 1 000 V</td><td>1 m</td></tr>
+      <tr><td>jusqu'à 110 000 V</td><td>3 m</td></tr>
+      <tr><td>jusqu'à 220 000 V</td><td>4 m</td></tr>
+      <tr><td>&gt; 220 000 V</td><td>5 m</td></tr>
+    </table>
+    <p class="note">Parc d'échelles compris. En cas de contact : personne ne touche le véhicule.</p>
+  </div>
+</section>
+
+<!-- 5 VERDICT -->
 <section class="card">
-  <h2>2 · Cible et conditions</h2>
-  <div class="kv" id="terrain"></div>
-  <div class="grid" style="margin-top:8px">
-    <label>Type de cible
-      <select id="cibleType">
-        <option value="etage">Étage (diagramme : 3 m / étage)</option>
-        <option value="gout">Gouttière (hauteur BD TOPO)</option>
-        <option value="manu">Hauteur manuelle</option>
-      </select>
-    </label>
-    <label id="lEtage">N° d'étage (1 à 10)<input id="etage" type="number" min="1" max="10" value="3"></label>
-    <label>Hauteur à atteindre / sol bâtiment (m)<input id="hCible" type="number" step="0.1"></label>
-    <label>Dénivelé sol cible – sol échelle (m)<input id="deniv" type="number" step="0.1" value="0"></label>
-    <label>Distance axe tourelle → aplomb cible (m)<input id="dist" type="number" step="0.1"></label>
-  </div>
-  <div class="row" style="margin-top:8px">
-    <button id="fVisee" class="primary">📷 Mesurer la façade</button>
-    <img id="fPhoto" style="display:none;width:52px;height:52px;object-fit:cover;border-radius:6px;cursor:pointer">
-    <span class="hint" id="fInfo">Visez le pied du mur puis la gouttière ou la fenêtre visée.</span>
-  </div>
-  <div class="grid" style="margin-top:8px">
-    <label>Personnes en plateforme
-      <select id="charge">
-        <option value="1">1 (1 SP)</option>
-        <option value="2" selected>2 (1 SP + 1 victime)</option>
-        <option value="3">3</option>
-        <option value="4">4</option>
-        <option value="5">5</option>
-        <option value="A">Appui (pont de sauvetage)</option>
-      </select>
-    </label>
-    <label>Mission
-      <select id="mission">
-        <option value="sauv">Sauvetage / reconnaissance</option>
-        <option value="lance">Lance d'échelle (+200 kg = 2 pers.)</option>
-        <option value="bran">Évacuation brancard</option>
-      </select>
-    </label>
-    <label>Vent (km/h)<input id="vent" type="number" min="0" step="5" value="0"></label>
-  </div>
-  <h3 style="font-size:14px;margin:14px 0 6px">Obstacles</h3>
-  <div class="grid">
-    <label>Type
-      <select id="oType"></select>
-    </label>
-    <label>Distance / axe tourelle (m)<input id="oDist" type="number" step="0.1"></label>
-    <label>Hauteur / sol échelle (m)<input id="oH" type="number" step="0.1" placeholder="à mesurer"></label>
-  </div>
-  <div class="row" style="margin-top:8px">
-    <button id="oAdd">+ Ajouter</button>
-    <button id="oVisee" class="primary">📷 Mesurer par visée</button>
-  </div>
-  <div id="oList" style="margin-top:8px"></div>
-  <p class="hint" id="lineInfo">Les lignes électriques connues (IGN, Enedis) s'affichent sur la carte dès que l'échelle est placée.</p>
-  <p class="hint">Champs pré-remplis automatiquement (GPS + IGN), modifiables : une valeur saisie à la main prime.</p>
+  <h2><span class="num">5</span>Mission réalisable ?</h2>
+  <div id="verdict"></div>
+  <div class="sum" id="sum"></div>
 </section>
 
-<section class="card">
-  <h2>3 · Résultat</h2>
-  <div id="verdict">En attente des positions</div>
-  <table id="faces" style="margin-top:10px"></table>
-  <svg id="side" viewBox="0 0 400 200"></svg>
-  <ul id="reasons"></ul>
-</section>
-
-<section class="card">
-  <details>
-    <summary>📋 Diagramme de portée (source : fiche EP L32XS Seyssinet)</summary>
-    <p class="hint">Portée mesurée du <b>bord du stabilisateur</b> à l'aplomb de la plateforme. L'appli ajoute le décalage vers l'axe tourelle (2,5 / 1,3 / 1,8 / 3,3 m). Entre deux lignes du diagramme, la valeur la plus défavorable est retenue.</p>
-    <label style="max-width:280px">Face affichée<select id="faceTab"></select></label>
-    <div style="overflow-x:auto"><table id="diag"></table></div>
-  </details>
-</section>
-
-<section class="card">
-  <details>
-    <summary>⚙️ Paramètres</summary>
-    <div class="grid" style="margin-top:8px">
-      <label>Marge d'approche nacelle (m)<input data-p="marge" type="number" step="0.1"></label>
-      <label>Visée : hauteur des yeux (m)<input data-p="eyeH" type="number" step="0.05"></label>
-      <label>Hauteur d'étage (m)<input data-p="hEt" type="number" step="0.1"></label>
-      <label>Articulé : demi-largeur véhicule (m)<input data-p="offArt" type="number" step="0.05"></label>
-      <label>Dévers : correction auto (°)<input data-p="dev1" type="number" step="0.5"></label>
-      <label>Dévers : limite stab. maxi (°)<input data-p="dev2" type="number" step="0.5"></label>
-      <label>Dévers : interdit au-delà (°)<input data-p="dev3" type="number" step="0.5"></label>
-      <label>Lance : angle maxi (°)<input data-p="lAng" type="number"></label>
-      <label>Lance : long. développée maxi (m)<input data-p="lLen" type="number" step="0.5"></label>
-      <label>Modèle obstacle : axe d'élévation (m)<input data-p="hp" type="number" step="0.1"></label>
-      <label>Modèle obstacle : parc maxi (m)<input data-p="Lmax" type="number" step="0.1"></label>
-      <label>Modèle obstacle : bras articulé (m)<input data-p="la" type="number" step="0.1"></label>
-    </div>
-    <div class="row" style="margin-top:8px"><button id="resetP">Valeurs par défaut</button></div>
-  </details>
-</section>
-
-<p class="hint" style="text-align:center">Aide à la décision uniquement — le chef d'agrès et le conducteur EPA restent seuls juges du dressage (portance du sol, lignes électriques, vent, affichage de charge du pupitre). Données : IGN Géoplateforme (Plan IGN, BD ORTHO, BD TOPO, RGE ALTI).</p>
+<details class="card note">
+  <summary style="font-size:14px;color:var(--txt)">Rappels diagramme &amp; notice</summary>
+  <ul style="padding-left:18px">
+    <li>Hauteur arrondie à la ligne supérieure du diagramme.</li>
+    <li>Portée depuis l'axe tourelle : + 2,5 m (latéral grande stab), + 1,3 m (latéral petite stab), + 1,8 m (face arrière), + 3,3 m (face avant).</li>
+    <li>Face avant : la portée mini tient compte des 3 m entre les stabilisateurs avant et la cabine, plus 2 m pour l'ouverture de la plateforme.</li>
+    <li>Rue étroite : parc dressé à 75°, bras articulé à 90°. Portée depuis le bord du véhicule ; la stabilisation n'agit que sur la vitesse des mouvements.</li>
+    <li>Pente maximale de la surface de stabilisation : 14°. Inclinaison maximale du véhicule une fois stabilisé : 9° (7° selon les véhicules), avec des limitations de l'échelle. Au-delà de 7° de pente, limiter l'inclinaison du véhicule (commande individuelle des vérins).</li>
+    <li>Cales d'épaisseur : 2 au maximum sous un stabilisateur, croisées à 90°.</li>
+    <li>Lance : lance en eau ≈ 200 kg, comptée comme 2 personnes ; pas de lance en face arrière.</li>
+    <li>Vent : au-delà de 45 km/h, fonctionnement restreint (stabilisation largeur maxi, développement réduit, pente limitée à 7°) ; à partir de 80 km/h, fonctionnement interdit.</li>
+    <li>Données automatiques (hauteur de bâtiment, pente, lignes électriques, voies) : IGN Géoplateforme et Enedis open data. Approximatives, toujours à vérifier à vue.</li>
+  </ul>
+  <p>Outil d'aide à la décision. Le diagramme constructeur à bord et le jugement du chef d'agrès font foi.</p>
+</details>
 </main>
+
 
 <div id="vz" style="display:none;position:fixed;inset:0;z-index:5000;background:#000;color:#fff">
   <video id="vzVid" playsinline muted autoplay style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
-  <div style="position:absolute;left:50%;top:42%;width:64px;height:64px;transform:translate(-50%,-50%);pointer-events:none">
-    <div style="position:absolute;left:31px;top:0;width:2px;height:64px;background:#ff3b3b"></div>
-    <div style="position:absolute;top:31px;left:0;height:2px;width:64px;background:#ff3b3b"></div>
-    <div style="position:absolute;inset:18px;border:2px solid #ff3b3b;border-radius:50%"></div>
+  <div style="position:absolute;left:50%;top:45%;width:70px;height:70px;transform:translate(-50%,-50%);pointer-events:none">
+    <div style="position:absolute;left:34px;top:0;width:2px;height:70px;background:#ff3b3b"></div>
+    <div style="position:absolute;top:34px;left:0;height:2px;width:70px;background:#ff3b3b"></div>
+    <div style="position:absolute;inset:20px;border:2px solid #ff3b3b;border-radius:50%"></div>
   </div>
-  <div style="position:absolute;top:0;left:0;right:0;padding:12px 16px;background:#000a;font-weight:700;display:flex;justify-content:space-between;gap:8px">
-    <span id="vzAng">Angle : —</span><span id="vzRes"></span><button id="vzClose" style="padding:4px 10px">✕</button>
+  <div style="position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;background:#000b;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700">
+    <span id="vzAng">Angle : —</span><span id="vzRes" style="color:#7CFC9A"></span>
+    <button id="vzClose" class="btn" style="flex:0;padding:6px 12px">✕</button>
   </div>
-  <div style="position:absolute;bottom:0;left:0;right:0;padding:10px 12px 18px;background:#000c;display:grid;gap:8px">
-    <div id="vzMsg" style="font-size:14px">Tenez le téléphone verticalement, placez-vous à l'axe de la tourelle (ou indiquez votre distance à l'obstacle).</div>
-    <div class="grid" style="grid-template-columns:1fr 1fr">
-      <label style="color:#ccc">Type<select id="vzType"></select></label>
-      <label style="color:#ccc">Ma distance à l'obstacle (m)<input id="vzD" type="number" step="0.1"></label>
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:10px 12px calc(env(safe-area-inset-bottom) + 14px);background:#000d">
+    <div id="vzMsg" style="font-size:14px;margin-bottom:8px">Téléphone tenu droit, à hauteur des yeux. 1) Visez le pied du mur. 2) Visez la fenêtre ou la gouttière à atteindre.</div>
+    <label style="font-size:13px;color:#ccc">Ma distance au mur (m) – vide = estimée par la visée du pied</label>
+    <input id="vzD" type="number" inputmode="decimal" step="0.1" style="font-size:18px;padding:8px;margin:4px 0 8px">
+    <div class="btns">
+      <button class="btn" id="vzFoot">1 · Pied du mur</button>
+      <button class="btn on" id="vzTop">2 · Point à atteindre</button>
     </div>
-    <div class="row">
-      <button id="vzFoot">1 · Viser le pied</button>
-      <button id="vzTop" class="primary">2 · Viser le sommet</button>
-      <button id="vzOk" disabled>✔ Valider</button>
-    </div>
+    <button class="btn" id="vzOk" disabled style="width:100%;margin-top:8px;background:#2e9e5b;border-color:#2e9e5b">✔ Utiliser cette hauteur</button>
   </div>
 </div>
-<div id="phView" style="display:none;position:fixed;inset:0;z-index:5001;background:#000d" onclick="this.style.display='none'"><img id="phImg" style="max-width:100%;max-height:100%;position:absolute;inset:0;margin:auto"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-// ---------- Paramètres ----------
-const DEF={v:5,eyeH:1.5,marge:0.5,hEt:3,allege:0,offArt:1.25,dev1:7,dev2:10,dev3:14,lAng:70,lLen:28,
-  hp:2.9,Lmin:4,Lmax:26.5,la:4.3,bmax:75,phiMin:40,tmin:-17,tmax:75};
-let P; try{P=JSON.parse(localStorage.getItem('epaParams'))}catch(e){}
-if(!P||P.v!==DEF.v) P=JSON.parse(JSON.stringify(DEF));
-const save=()=>{try{localStorage.setItem('epaParams',JSON.stringify(P))}catch(e){}};
-const $=id=>document.getElementById(id);
-function renderParams(){document.querySelectorAll('[data-p]').forEach(i=>{i.value=P[i.dataset.p];i.oninput=()=>{P[i.dataset.p]=parseFloat(i.value);save();autoHeight();geom()}})}
-$('resetP').onclick=()=>{P=JSON.parse(JSON.stringify(DEF));save();renderParams();autoHeight();geom()};
-
-// ---------- Diagramme de portée EP L32XS Seyssinet ----------
-// [hauteur, portée mini, [5h,4h,3h,2h,1h,Appui]] — portées depuis le bord du stabilisateur ; null = impossible
+// ===== Données diagramme EP L32XS Vienne =====
+// Colonnes : [5h,4h,3h,2h,1h,Appui] ; null = X (impossible)
 const X=null;
-const FACES=[
- {id:'LG',nom:'Latéral grande stab',off:2.5,rows:[
-  [3,5.7,[13.7,15,16,17.6,19.5,21.7]],[6,5,[13.5,15,16,17.6,19.5,21.6]],[9,3,[13.5,15,16,17.6,19.4,21.6]],
-  [12,3,[13.5,14.8,16,17.3,19.4,21]],[15,3,[13.5,14.6,15.9,17.3,19.3,21]],[18,3,[13.5,14.5,15.9,17.3,19.2,19.3]],
-  [21,3,[13.5,14.5,15.5,17,17.2,17.2]],[24,3,[13.5,14.5,14.5,14.5,14.5,14.5]],[27,3,[10.5,10.5,10.5,10.5,10.5,10.5]],[30,3,[3,3,3,3,3,3]]]},
- {id:'LP',nom:'Latéral petite stab',off:1.3,rows:[
-  [3,7,[7,7.7,8.4,9,10,11]],[6,6,[7,7.5,8,8.8,9.8,11]],[9,4,[6.8,7.5,8,8.7,9.7,10.7]],
-  [12,4,[6.5,7,7.5,8,9,10]],[15,4,[6.2,7,7.5,8,9,10]],[18,4,[6,6.5,7.5,8,9,10]],
-  [21,4,[6,6.5,7,7.8,8.8,10]],[24,4,[5.8,6.5,7,7.6,8.4,9.8]],[27,4,[5.8,6.3,6.8,7.5,8.3,9]],[30,4,[4,4,4,4,4,4]]]},
- {id:'AR',nom:'Face arrière',off:1.8,rows:[
-  [3,6,[14.6,16,17.3,18.8,20.4,22]],[6,5.3,[14.4,15.7,17,18.4,20,22]],[9,3.2,[14,15.6,17,18.4,20,22]],
-  [12,3,[14,15.2,16.8,18.4,20,22]],[15,3,[13.7,15.2,16.8,18.3,20,22]],[18,3,[13.4,15.2,16.6,18,20,20.7]],
-  [21,3,[13.4,14.7,16.6,18,18,18.4]],[24,3,[13.4,14.7,15,15,15,15]],[27,3,[10,10,11,11,11,11]],[30,3,[3,3,3,3,3,3]]]},
- {id:'AV',nom:'Face avant',off:3.3,rows:[
-  [3,5,[X,X,X,X,X,19.5]],[6,5,[12.2,13.2,14.5,16,17.7,19.3]],[9,5,[12.2,13.2,14.5,15.5,17.7,19]],
-  [12,5,[12.2,13.2,14,15.5,17.7,19]],[15,5,[12.2,13.2,14,15,17,18.5]],[18,5,[11.5,12.7,14,15,17,18.2]],
-  [21,5,[11.5,12.7,14,15,15.8,17.3]],[24,5,[11.5,12,13,14.7,15,15.5]],[27,5,[10,10,10.6,10.6,10.6,11]],[30,X,[X,X,X,X,X,X]]]},
- {id:'ART',nom:'Articulé rue étroite',off:null,art:true,rows:[[7,2,null],[9,2.4,null],[12,3.2,null],[15,3.3,null],[18,4,null]]}
+const MODES=[
+ {id:'lgs',nom:'Latéral grande stab',tour:2.5,rows:{
+  30:[3,[3,3,3,3,3,3]],27:[3,[10.5,10.5,10.5,10.5,10.5,10.5]],24:[3,[13.5,14.5,14.5,14.5,14.5,14.5]],
+  21:[3,[13.5,14.5,15.5,17,17.2,17.2]],18:[3,[13.5,14.5,15.9,17.3,19.2,19.3]],15:[3,[13.5,14.6,15.9,17.3,19.3,21]],
+  12:[3,[13.5,14.8,16,17.3,19.4,21]],9:[3,[13.5,15,16,17.6,19.4,21.6]],6:[5,[13.5,15,16,17.6,19.5,21.6]],
+  3:[5.7,[13.7,15,16,17.6,19.5,21.7]]}},
+ {id:'lps',nom:'Latéral petite stab',tour:1.3,rows:{
+  30:[4,[4,4,4,4,4,4]],27:[4,[5.8,6.3,6.8,7.5,8.3,9]],24:[4,[5.8,6.5,7,7.6,8.4,9.8]],
+  21:[4,[6,6.5,7,7.8,8.8,10]],18:[4,[6,6.5,7.5,8,9,10]],15:[4,[6.2,7,7.5,8,9,10]],
+  12:[4,[6.5,7,7.5,8,9,10]],9:[4,[6.8,7.5,8,8.7,9.7,10.7]],6:[6,[7,7.5,8,8.8,9.8,11]],
+  3:[7,[7,7.7,8.4,9,10,11]]}},
+ {id:'far',nom:'Face arrière',tour:1.8,rows:{
+  30:[3,[3,3,3,3,3,3]],27:[3,[10,10,11,11,11,11]],24:[3,[13.4,14.7,15,15,15,15]],
+  21:[3,[13.4,14.7,16.6,18,18,18.4]],18:[3,[13.4,15.2,16.6,18,20,20.7]],15:[3,[13.7,15.2,16.8,18.3,20,22]],
+  12:[3,[14,15.2,16.8,18.4,20,22]],9:[3.2,[14,15.6,17,18.4,20,22]],6:[5.3,[14.4,15.7,17,18.4,20,22]],
+  3:[6,[14.6,16,17.3,18.8,20.4,22]]}},
+ {id:'fav',nom:'Face avant',tour:3.3,rows:{
+  30:[X,[X,X,X,X,X,X]],27:[5,[10,10,10.6,10.6,10.6,11]],24:[5,[11.5,12,13,14.7,15,15.5]],
+  21:[5,[11.5,12.7,14,15,15.8,17.3]],18:[5,[11.5,12.7,14,15,17,18.2]],15:[5,[12.2,13.2,14,15,17,18.5]],
+  12:[5,[12.2,13.2,14,15.5,17.7,19]],9:[5,[12.2,13.2,14.5,15.5,17.7,19]],6:[5,[12.2,13.2,14.5,16,17.7,19.3]],
+  3:[5,[X,X,X,X,X,19.5]]}},
+ {id:'rue',nom:'Articulé rue étroite',tour:null,rue:true}
 ];
-const COLS=['5h','4h','3h','2h','1h','Appui'];
-const colIndex=c=>c==='A'?5:5-c; // 1 pers → 1h (index 4) ... 5 → 5h (index 0)
+const RUE=[[7,2],[9,2.4],[12,3.2],[15,3.3],[18,4]]; // [hauteur couverte, portée mini]
 
-// plage {min,max} depuis le bord stab pour une hauteur h ; conservatif entre deux lignes
-function plage(face,h,col){
-  const R=face.rows,hmin=R[0][0],hmax=R[R.length-1][0];
-  if(h>hmax+0.01) return {ko:`au-delà de ${hmax} m`};
-  if(face.art&&h<hmin-0.01) return {ko:`en dessous de ${hmin} m`};
-  let lo=R[0],hi=R[0];
-  if(h>hmin){for(let i=0;i<R.length-1;i++){if(h>=R[i][0]&&h<=R[i+1][0]){lo=R[i];hi=R[i+1];break}}}
-  const rows=Math.abs(h-lo[0])<0.01?[lo]:Math.abs(h-hi[0])<0.01?[hi]:[lo,hi];
-  if(rows.some(r=>r[1]==null)) return {ko:'configuration impossible'};
-  const mn=Math.max(...rows.map(r=>r[1]));
-  if(face.art) return {min:mn,max:null};
-  const mx=rows.map(r=>r[2][col]);
-  if(mx.some(v=>v==null)) return {ko:'configuration impossible'};
-  return {min:mn,max:Math.min(...mx)};
+// ===== Missions (fiche Phase d'analyse) =====
+const MISSIONS=[
+ {id:'sauv',nom:'Feu – sauvetage',info:'2 à 5 h',min:2,max:5,def:2,appui:true},
+ {id:'lance',nom:'Feu – lance',info:'3 h + lance (= 2 h)',min:3,max:3,def:3,appui:false},
+ {id:'reco',nom:'Reconnaissance',info:'1 h',min:1,max:1,def:1,appui:true},
+ {id:'evac',nom:'Évacuation sanitaire',info:'2 à 5 h',min:2,max:5,def:2,appui:false}
+];
+
+// ===== Environnement : [id, libellé, sous-titre, options[[val,txt,niveau g/w/r]]] =====
+const ENV=[
+ ['Météo',[
+  ['vent','Vent','',[['n','< 45 km/h','g'],['o','45–80','w'],['x','≥ 80','r']]],
+  ['foudre','Foudre / orage','',[['n','Non','g'],['o','Oui','r']]]]],
+ ['Éléments aériens',[
+  ['lignes','Lignes électriques','distance mini selon tension',[['n','Aucune','g'],['o','Présentes','w']]],
+  ['arbres','Arbres','',[['n','Non','g'],['o','Oui','w']]],
+  ['struct','Structures','balcons, auvents, enseignes…',[['n','Non','g'],['o','Oui','w']]]]],
+ ['Surface portante',[
+  ['sol','Sol','',[['s','Stable','g'],['i','Instable','w'],['x','Interdit','r']]],
+  ['pente','Pente du sol à l\'engin','',[['a','Faible','g'],['b','Marquée','w'],['c','Trop forte','r']]],
+  ['adh','Adhérence','pavés humides, neige, verglas',[['n','Bonne','g'],['o','Douteuse','w']]],
+  ['talus','Talus, caniveaux, regards','',[['n','À distance','g'],['o','Proches','w']]]]],
+ ['Éléments à proximité',[
+  ['stab','Stabilisateurs','place pour la stabilisation',[['n','Libre','g'],['o','Gênée','w']]],
+  ['pf','Ouverture de la plateforme','',[['n','Libre','g'],['o','Gênée','w']]],
+  ['tour','Déport de la tourelle','',[['n','Libre','g'],['o','Gêné','w']]]]]
+];
+const ENVDEF={};ENV.forEach(([,items])=>items.forEach(([id,,,opts])=>ENVDEF[id]=opts[0][0]));
+
+// ===== État =====
+const fresh=()=>({envMan:{},userSel:false,h:null,mission:null,pers:null,appui:false,d:null,ref:'stab',sel:null,env:{...ENVDEF}});
+let S=fresh();
+try{const sv=JSON.parse(localStorage.getItem('epaL32v2')||'null');if(sv)S={...S,...sv,env:{...ENVDEF,...(sv.env||{})},envMan:sv.envMan||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem('epaL32v2',JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const f=v=>(Math.round(v*10)/10).toString().replace('.',',');
+
+function chips(el,items,isOn,onTap,cls=''){
+  el.innerHTML='';
+  items.forEach(it=>{const b=document.createElement('button');b.className='chip '+cls+(isOn(it.v)?' on':'');
+   b.innerHTML=it.html;if(it.dis)b.disabled=true;b.onclick=()=>{onTap(it.v);update()};el.appendChild(b)});
 }
-const offOf=f=>f.art?P.offArt:f.off;
 
-function renderDiag(){
-  const sel=$('faceTab');if(!sel.options.length) FACES.forEach((f,i)=>sel.add(new Option(f.nom,i)));
-  const f=FACES[+sel.value||0];
-  let h=`<tr><th>Étage</th><th>H (m)</th><th>Mini</th>${f.art?'':COLS.map(c=>`<th>${c}</th>`).join('')}</tr>`;
-  [...f.rows].reverse().forEach(r=>{h+=`<tr><td>${Math.round(r[0]/3)}</td><td>${r[0]}</td><td>${r[1]??'X'}</td>${f.art?'':r[2].map(v=>`<td>${v??'X'}</td>`).join('')}</tr>`});
-  $('diag').innerHTML=h+`<tr><td colspan="9" class="hint">${f.art?'Parc dressé à 75°, articulé à 90° ; portée depuis le bord du véhicule. Pas de portée maxi au diagramme.':'Axe tourelle = valeur + '+f.off+' m'}</td></tr>`;
+// ===== Calcul =====
+function lookup(m,H,col){
+  if(m.rue){
+    if(H<=3)return {ko:'Impossible à l\'étage 1'};
+    const r=RUE.find(x=>H<=x[0]);if(!r)return {ko:'Impossible au-delà de 18 m'};
+    return {min:r[1],max:null,row:r[0]};
+  }
+  if(H>30)return {ko:'Hors portée (> 30 m)'};
+  const row=Math.max(3,Math.ceil(H/3)*3),[mn,cols]=m.rows[row],mx=cols[col];
+  if(mn===X||mx===X)return {ko:'Impossible avec cette charge',row};
+  return {min:mn,max:mx,row};
 }
-$('faceTab').onchange=renderDiag;
-
-// ---------- Carte ----------
-const IGN=(layer,fmt)=>`https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${layer}&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=${fmt}`;
-const plan=L.tileLayer(IGN('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','image/png'),{maxZoom:20,maxNativeZoom:19,attribution:'© IGN'});
-const ortho=L.tileLayer(IGN('ORTHOIMAGERY.ORTHOPHOTOS','image/jpeg'),{maxZoom:20,maxNativeZoom:19,attribution:'© IGN'});
-const map=L.map('map',{zoomControl:true}).setView([45.35,5.15],15);plan.addTo(map);
-let photo=false;$('layerBtn').onclick=()=>{photo=!photo;if(photo){map.removeLayer(plan);ortho.addTo(map);$('layerBtn').textContent='🗺️ Plan'}else{map.removeLayer(ortho);plan.addTo(map);$('layerBtn').textContent='🛰️ Photo'}};
-L.control.layers({'🗺️ Plan':plan,'🛰️ Satellite':ortho},null,{collapsed:false}).addTo(map);map.on('baselayerchange',e=>{photo=e.layer===ortho;$('layerBtn').textContent=photo?'🗺️ Plan':'🛰️ Photo'});
-
-const icon=(t,c)=>L.divIcon({className:'',html:`<div style="font-size:26px;line-height:26px;filter:drop-shadow(0 1px 2px #000a)">${t}</div>`,iconSize:[26,26],iconAnchor:[13,13]});
-let mLadder=null,mTarget=null,mObst=null,line=null,circle=null,accCircle=null,bldLayer=null;
-let mode='target';
-const modes={ladder:$('modeLadder'),target:$('modeTarget'),obst:$('modeObst')};
-Object.entries(modes).forEach(([k,b])=>b.onclick=()=>{mode=k;Object.values(modes).forEach(x=>x.classList.remove('on'));b.classList.add('on')});
-
-const S={ladder:null,target:null,obst:null,zL:null,zT:null,dev:null,bld:null,auto:{}};
-
-map.on('click',e=>{if(mode==='ladder')setLadder(e.latlng);else if(mode==='target')setTarget(e.latlng);else addObstAt(e.latlng)});
-
-function setLadder(ll,acc){
-  S.ladder=ll;
-  if(!mLadder){mLadder=L.marker(ll,{icon:icon('🚒'),draggable:true}).addTo(map);mLadder.on('dragend',()=>setLadder(mLadder.getLatLng()))}
-  else mLadder.setLatLng(ll);
-  if(accCircle){map.removeLayer(accCircle);accCircle=null}
-  if(acc) accCircle=L.circle(ll,{radius:acc,color:'#1f6feb',weight:1,fillOpacity:.08}).addTo(map);
-  drawReach();terrainLadder();geom();loadLines();
-  if(mode==='ladder'){mode='target';Object.values(modes).forEach(x=>x.classList.remove('on'));modes.target.classList.add('on')}
+function effPers(){return S.pers?S.pers+(S.mission==='lance'?2:0):null}
+function effCol(){if(!S.pers)return null;if(S.appui)return 5;const n=effPers();return n>5?-1:5-n} // 5h→0 … 1h→4
+function evalMode(m,D=S.d,ref=S.ref){
+  const col=effCol();
+  if(col<0)return {ko:'Charge supérieure à 5 personnes',etat:'ko'};
+  if(S.mission==='lance'&&m.id==='far')return {ko:'Pas de lance en face arrière',etat:'ko'};
+  const r=lookup(m,S.h,col);if(r.ko)return {...r,etat:'ko'};
+  const off=(ref==='tour'&&!m.rue)?m.tour:0;
+  const o={...r,mn:r.min+off,mx:r.max!=null?r.max+off:null,etat:'info',msg:''};
+  // Gain potentiel en appui
+  const mis=MISSIONS.find(x=>x.id===S.mission);
+  if(!S.appui&&mis&&mis.appui&&!m.rue){const ra=lookup(m,S.h,5);if(!ra.ko&&ra.max>r.max)o.mxAppui=ra.max+off}
+  if(D!=null&&!(m.rue&&ref==='tour')){
+    if(D<o.mn){o.etat='ko';o.badge='TROP PRÈS';o.msg=`Reculer d'au moins ${f(o.mn-D)} m`}
+    else if(o.mx!=null&&D>o.mx){o.etat='ko';o.badge='TROP LOIN';o.msg=`Avancer d'au moins ${f(D-o.mx)} m`;
+      if(o.mxAppui&&D<=o.mxAppui)o.tip=`Réalisable en appui (0 homme) : maxi ${f(o.mxAppui)} m`}
+    else if(o.mx==null){o.etat='warn';o.badge='MINI OK';o.msg='Portée maxi non indiquée sur le diagramme'}
+    else{o.etat='ok';o.badge='OK';o.m=Math.min(D-o.mn,o.mx-D);o.msg=`Marges : ${f(D-o.mn)} m côté mini, ${f(o.mx-D)} m côté maxi`}
+  }
+  return o;
 }
-function setTarget(ll){
-  S.target=ll;
-  if(!mTarget){mTarget=L.marker(ll,{icon:icon('🎯'),draggable:true}).addTo(map);mTarget.on('dragend',()=>setTarget(mTarget.getLatLng()))}
-  else mTarget.setLatLng(ll);
-  clearProp();terrainTarget();building(ll);geom();
+
+
+// ===== Abaque (reproduction du diagramme) =====
+const HC=['5h','4h','3h','2h','1h','Appui'];
+const redS=e=>`hsl(0,${45+e*4}%,${88-e*5.2}%)`; // étages 1→10 du rose au rouge
+const grnS=i=>`hsl(100,${42+i*5}%,${89-i*4}%)`;  // colonnes 5h→Appui du vert clair au vert foncé
+function renderAbaque(){
+  const tb=$('tabs');tb.innerHTML='';
+  MODES.forEach(m=>{const b=document.createElement('button');b.textContent=m.nom;if(S.sel===m.id||(!S.sel&&m.id==='lgs'))b.className='on';
+    b.onclick=()=>{S.sel=m.id;S.userSel=true;update()};tb.appendChild(b)});
+  const m=MODES.find(x=>x.id===(S.sel||'lgs'));
+  const col0=effCol(),col=col0!=null&&col0>=0?col0:null;
+  let rowSel=null;
+  if(S.h>0){ if(m.rue){const r=RUE.find(x=>S.h<=x[0]);rowSel=(S.h<=3||!r)?null:r[0]} else if(S.h<=30) rowSel=Math.max(3,Math.ceil(S.h/3)*3) }
+  let h=`<div class="abqT">${m.rue?'ARTICULÉ RUE ÉTROITE':'TRAVAIL EN '+m.nom.toUpperCase()}</div><table class="abq">`;
+  if(m.rue){
+    h+=`<tr><th>Étage</th><th>Hauteur (en m)</th><th>Portée MINI (en m)</th></tr>`;
+    [[6,18,4],[5,15,3.3],[4,12,3.2],[3,9,2.4],['2/3','7 (mini)',2]].forEach(([e,hh,p],i)=>{
+      const key=[18,15,12,9,7][i],hl=rowSel===key;
+      h+=`<tr class="${hl?'hl':''}"><td class="et" style="background:${redS(typeof e==='number'?e:2)}">${e}</td><td class="et" style="background:${redS(typeof e==='number'?e:2)}">${hh}</td><td class="${hl?'pick':''}" style="background:#dff0d8">${f(p)}</td></tr>`});
+    h+=`<tr><td class="x">X</td><td class="x">X</td><td class="x">X</td></tr></table>
+    <div class="abqN">Parc dressé à 75°, articulé à 90°. Portée calculée depuis le bord du véhicule.</div>`;
+  } else {
+    h+=`<tr><th rowspan="2">Étage</th><th rowspan="2">Haut. (m)</th><th rowspan="2">Portée MINI</th><th colspan="6">Portée MAXI (en m) / charge</th></tr><tr>`+
+      HC.map((c,i)=>`<th class="ch${col===i?' hl':''}">${c}</th>`).join('')+`</tr>`;
+    for(let e=10;e>=1;e--){
+      const hh=e*3,[mn,cols]=m.rows[hh],hl=rowSel===hh;
+      h+=`<tr class="${hl?'hl':''}"><td class="et" style="background:${redS(e)}">${e}</td><td class="et" style="background:${redS(e)}">${hh}</td>`+
+        `<td class="${mn===X?'x':''}${hl?' pick':''}" style="background:#dff0d8">${mn===X?'X':f(mn)}</td>`+
+        cols.map((v,i)=>{const pick=hl&&col===i;const dim=rowSel&&col!=null&&!hl&&col!==i;
+          return `<td class="${v===X?'x':''}${pick?' pick':''}${dim?' dim':''}" style="background:${grnS(i)}">${v===X?'X':f(v)}</td>`}).join('')+`</tr>`;
+    }
+    h+=`</table><div class="abqN">Pour une portée depuis l'axe tourelle, ajouter ${f(m.tour)} m aux valeurs.${m.id==='fav'?' Portée mini face avant : 3 m stabilisateurs avant–cabine + 2 m d\'ouverture de plateforme.':''}</div>`;
+  }
+  if(S.h>30)h+=`<div class="abqN" style="color:#ff8a80">Hauteur supérieure à 30 m : hors abaque.</div>`;
+  $('abaque').innerHTML=h;
 }
-function setObst(){}
-function drawReach(){}
 
-// ---------- GPS ----------
-$('btnGps').onclick=()=>{
-  if(!navigator.geolocation){$('gpsInfo').textContent='Géolocalisation non disponible sur ce navigateur.';return}
-  $('gpsInfo').textContent='Recherche de la position…';
-  navigator.geolocation.getCurrentPosition(p=>{
-    const ll=L.latLng(p.coords.latitude,p.coords.longitude);
-    map.setView(ll,19);setLadder(ll,p.coords.accuracy);
-    $('gpsInfo').textContent=`Échelle positionnée (précision GPS ± ${Math.round(p.coords.accuracy)} m). Déplacez le 🚒 sur l'axe de la tourelle si besoin, puis touchez la cible.`;
-  },err=>{$('gpsInfo').textContent='Position refusée ou indisponible ('+err.message+'). Placez l\'échelle à la main sur la carte.'},
-  {enableHighAccuracy:true,timeout:15000,maximumAge:0});
-};
+// ===== Rendu =====
+let results={};
+function update(){
+  // 1
+  chips($('etages'),[...Array(10)].map((_,i)=>({v:i+1,html:String(i+1)})),v=>S.h&&Math.ceil(S.h/3)===v,v=>{S.h=v*3;$('h').value=S.h});
+  // 2
+  chips($('missions'),MISSIONS.map(m=>({v:m.id,html:`${m.nom}<small>${m.info}</small>`})),v=>S.mission===v,v=>{
+    const m=MISSIONS.find(x=>x.id===v);S.mission=v;S.pers=m.def;if(!m.appui)S.appui=false},'big');
+  const mis=MISSIONS.find(x=>x.id===S.mission);
+  chips($('pers'),[1,2,3,4,5].map(n=>({v:n,html:n+' h',dis:mis&&(n<mis.min||n>mis.max)})),v=>S.pers===v,v=>{S.pers=v});
+  chips($('appui'),[{v:false,html:'Non'},{v:true,html:'Oui – appui',dis:!(mis&&mis.appui)}],v=>S.appui===v,v=>{S.appui=v});
+  $('lanceNote').style.display=S.mission==='lance'?'block':'none';
+  $('appuiNote').textContent=mis?(mis.appui?'Sauvetage ou reconnaissance : l\'appui permet de gagner environ 2 m de portée maxi.':'Appui réservé au sauvetage et à la reconnaissance.'):'Choisir une mission.';
+  // 3
+  chips($('refs'),[{v:'stab',html:'Bord du stab'},{v:'tour',html:'Axe tourelle'}],v=>S.ref===v,v=>{S.ref=v});
+  const ready=S.h>0&&S.pers;
+  results={};
+  if(!ready){$('out').innerHTML='<p class="note">Renseigner la hauteur et la mission.</p>'}
+  else{
+    MODES.forEach(m=>results[m.id]=evalMode(m));
+    const rank={ok:0,info:1,ko:2,warn:3}; // rue étroite (maxi inconnu) jamais retenue d'office
+    if(!S.userSel||!S.sel||!results[S.sel]||results[S.sel].etat==='ko'){
+      const best=[...MODES].sort((a,b)=>rank[results[a.id].etat]-rank[results[b.id].etat])[0];
+      const okB=!['ko','warn'].includes(results[best.id].etat);
+      if(okB){S.sel=best.id;S.userSel=false}else if(!S.userSel)S.sel=null}
+    $('out').innerHTML=MODES.map(m=>{
+      const r=results[m.id];
+      if(r.ko)return `<div class="res" data-id="${m.id}"><div class="t"><span class="n">${m.nom}</span><span class="badge b-ko">NON</span></div><div class="s">${r.ko}</div></div>`;
+      const cls={ok:'b-ok',ko:'b-ko',warn:'b-warn',info:'b-info'}[r.etat];
+      const sc=26;let bar='';
+      if(r.mx!=null)bar=`<div class="bar">${r.mxAppui?`<u style="left:${r.mx/sc*100}%;width:${(r.mxAppui-r.mx)/sc*100}%"></u>`:''}<i style="left:${r.mn/sc*100}%;width:${Math.max(0,(r.mx-r.mn)/sc*100)}%"></i>${S.d!=null?`<b style="left:${Math.min(S.d,sc)/sc*100}%"></b>`:''}</div>`;
+      return `<div class="res${S.sel===m.id?' sel':''}" data-id="${m.id}"><div class="t"><span class="n">${S.sel===m.id?'✔ ':''}${m.nom}</span><span class="badge ${cls}">${r.badge||'POSSIBLE'}</span></div>
+      <div class="v">${r.mx!=null?f(r.mn)+' → '+f(r.mx):'≥ '+f(r.mn)} m <small>${m.rue?'mini seule, depuis bord véhicule':'mini → maxi'}${S.ref==='tour'&&!m.rue?' (axe tourelle)':''}</small></div>
+      ${bar}<div class="s">Ligne ${r.row} m${r.msg?' · '+r.msg:''}</div>${r.tip?`<div class="tip">💡 ${r.tip}</div>`:(r.mxAppui&&S.d==null?`<div class="tip">En appui : maxi ${f(r.mxAppui)} m</div>`:'')}</div>`;
+    }).join('');
+    document.querySelectorAll('.res[data-id]').forEach(el=>el.onclick=()=>{S.sel=el.dataset.id;S.userSel=true;update()});
+  }
+  renderAbaque();
+  // 4
+  const el=$('envList');el.innerHTML='';
+  ENV.forEach(([grp,items])=>{
+    const h=document.createElement('h3');h.textContent=grp;el.appendChild(h);
+    items.forEach(([id,lab,sub,opts])=>{
+      sub=envSub(id,sub);
+      const d=document.createElement('div');d.className='ei';
+      d.innerHTML=`<div class="lab">${lab}${sub?`<small>${sub}</small>`:''}</div><div class="seg">${opts.map(([v,t,n])=>`<button data-v="${v}" class="${n}${S.env[id]===v?' on':''}">${t}</button>`).join('')}</div>`;
+      d.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.env[id]=b.dataset.v;S.envMan[id]=true;update()});
+      el.appendChild(d);
+    });
+  });
+  $('lignesBox').style.display=S.env.lignes==='o'?'block':'none';
+  // 5
+  verdict();
+  drawRings();save();
+}
 
-// ---------- IGN : altimétrie / bâtiments ----------
+function envLevels(){
+  const w=[],r=[];
+  ENV.forEach(([,items])=>items.forEach(([id,lab,,opts])=>{const o=opts.find(x=>x[0]===S.env[id]);if(!o)return;
+    if(o[2]==='w')w.push(`${lab} : ${o[1].toLowerCase()}`);if(o[2]==='r')r.push(`${lab} : ${o[1].toLowerCase()}`)}));
+  return {w,r};
+}
+
+function verdict(){
+  const {w,r}=envLevels();const reasons=[];let cls='att',txt='À COMPLÉTER';
+  const sel=S.sel&&results[S.sel],selM=MODES.find(m=>m.id===S.sel);
+  if(!(S.h>0))reasons.push('Hauteur non renseignée');
+  if(!S.mission)reasons.push('Mission non choisie');
+  r.forEach(x=>reasons.push('⛔ '+x));
+  if(S.h>0&&S.mission){
+    const tip=MODES.map(m=>results[m.id]).find(x=>x&&x.tip);
+    if(r.length){cls='non';txt='NON'}
+    else if(!sel||sel.etat==='ko'){cls='non';txt='NON';
+      reasons.push(S.d!=null?'Aucune configuration possible à cette distance':'Aucune configuration possible pour cette hauteur et cette charge');
+      if(tip)reasons.push('💡 '+tip.tip);}
+    else if(sel.etat==='info'){cls='res';txt='OUI – À CONFIRMER';reasons.push(`Distance non mesurée : placer l'engin entre ${f(sel.mn)} et ${sel.mx!=null?f(sel.mx):'?'} m`)}
+    else if(sel.etat==='warn'){cls='res';txt='OUI – SOUS RÉSERVE';reasons.push('Rue étroite : portée maxi non indiquée sur le diagramme, à vérifier sur l\'engin')}
+    else if(w.length){cls='res';txt='OUI – SOUS RÉSERVE'}
+    else{cls='oui';txt='OUI'}
+    if(cls!=='non'&&S.appui)reasons.push('Travail en appui (fonction « 0 homme »)');
+  }
+  if(S.env.vent==='o'&&S.env.pente!=='a'){reasons.push('⛔ Vent > 45 km/h : pente limitée à 7°');if(cls!=='att'){cls='non';txt='NON'}}
+  w.forEach(x=>reasons.push('⚠ '+x));
+  if(S.env.vent==='o')reasons.push('Vent 45–80 km/h : stabilisation largeur maxi, développement réduit');
+  if(S.env.vent==='x')reasons.push('Vent ≥ 80 km/h : fonctionnement interdit');
+  if(GEO.slope!=null)reasons.push(`Pente estimée (IGN) à l'engin : ${f(GEO.slope)}° – contrôler l'inclinaison affichée sur l'engin`);
+  GEO.lineMsg.forEach(x=>reasons.push('⚡ '+x));
+  if(S.env.lignes==='o')reasons.push('Lignes électriques : 1 m jusqu\'à 1 kV, 3 m jusqu\'à 110 kV, 4 m jusqu\'à 220 kV, 5 m au-delà');
+  $('verdict').innerHTML=`<div class="verdict ${cls}"><div class="big">${txt}</div>${reasons.length?`<ul class="vlist">${reasons.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>`;
+  const pers=S.pers?(S.pers+' h'+(S.mission==='lance'?' + lance':'')+(S.appui?' · appui':'')):'—';
+  $('sum').innerHTML=`<div><span>Hauteur</span><b>${S.h?f(S.h)+' m':'—'}</b></div><div><span>Embarquement</span><b>${pers}</b></div>
+   <div><span>Portée MIN</span><b>${sel&&!sel.ko?f(sel.mn)+' m':'—'}</b></div><div><span>Portée MAX</span><b>${sel&&!sel.ko&&sel.mx!=null?f(sel.mx)+' m':'—'}</b></div>
+   <div style="grid-column:1/3"><span>Configuration retenue</span><b style="font-size:16px">${selM?selM.nom:'—'}${S.ref==='tour'?' · portée axe tourelle':''}</b></div>`;
+  // bandeau
+  const st=(id,ok)=>$(id).innerHTML=ok?'✅':'';
+  st('st1',S.h>0);st('st2',!!S.mission);st('st3',sel&&sel.etat==='ok');st('st4',!r.length&&!w.length);
+  const mc={oui:'ok',res:'warn',non:'ko',att:''}[cls];
+  $('mini').innerHTML=`<span>H ${S.h?f(S.h)+' m':'—'}</span><span>${pers}</span><span>${selM?selM.nom:'config —'}</span><span class="${mc}">${txt}</span>`;
+}
+
+$('h').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));S.h=isNaN(v)?null:v;update()});
+$('d').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));S.d=isNaN(v)?null:v;update()});
+$('reset').onclick=()=>{if(!confirmReset())return;S=fresh();$('h').value='';$('d').value='';if(tgt){map.removeLayer(tgt);tgt=null}if(eng){map.removeLayer(eng);eng=null}if(line){map.removeLayer(line);line=null}$('mdist').textContent='—';GEO.slope=null;GEO.bld=null;GEO.lineMsg=[];GEO.lineTxt='';GEO.linesKey=null;GEO.lines=[];if(linesLayer)linesLayer.clearLayers();if(bldLayer){map.removeLayer(bldLayer);bldLayer=null}if(ghost){map.removeLayer(ghost);ghost=null}$('propInfo').textContent='';renderBld();update();window.scrollTo(0,0)};
+let rArm=0;function confirmReset(){const b=$('reset');if(Date.now()-rArm<3000){b.textContent='Nouvelle analyse';return true}rArm=Date.now();b.textContent='Confirmer ?';setTimeout(()=>b.textContent='Nouvelle analyse',3000);return false}
+
+// ===== Données IGN / Enedis (reprises de la version d'octobre) =====
+const GEO={slope:null,slopeTxt:'',bld:null,lines:[],lineMsg:[],lineTxt:'',linesKey:null};
+const GARDE={BT:1,HTA:3,HTB:5};
+function envSub(id,sub){
+  if(id==='pente'){
+    let t='Faible = rue presque plate (< 7°) · Marquée = rue qui monte nettement (7 à 14°) · Trop forte = rampe raide (> 14°, environ 25 %). ';
+    t+=GEO.slope!=null?`<b style="color:#ffd36b">Estimée par l'IGN à l'emplacement de l'engin : ${f(GEO.slope)}°</b>`:'Se remplit tout seul quand l\'engin est placé sur la carte.';
+    return t+' Une fois stabilisé, l\'engin affiche son inclinaison : c\'est elle qui fait foi.';
+  }
+  if(id==='lignes'&&GEO.lineTxt)return sub+`<br><b style="color:#ffd36b">${GEO.lineTxt}</b>`;
+  if(id==='vent')return 'au-delà de 45 km/h : restreint · 80 km/h : interdit';
+  return sub;
+}
+function setEnvAuto(id,v){if(!S.envMan[id]&&S.env[id]!==v){S.env[id]=v}}
+function offsetLL(ll,dx,dy){const R=6378137;return L.latLng(ll.lat+dy/R*180/Math.PI,ll.lng+dx/(R*Math.cos(ll.lat*Math.PI/180))*180/Math.PI)}
+function fixLL(c){return (c[0]>40&&c[0]<52&&!(c[1]>40&&c[1]<52))?[c[0],c[1]]:[c[1],c[0]]}
+function inPoly(pt,ring){let ins=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const[yi,xi]=ring[i],[yj,xj]=ring[j];
+  if(((yi>pt.lat)!==(yj>pt.lat))&&(pt.lng<(xj-xi)*(pt.lat-yi)/(yj-yi)+xi))ins=!ins}return ins}
 async function alti(pts){
   const lon=pts.map(p=>p.lng.toFixed(7)).join('|'),lat=pts.map(p=>p.lat.toFixed(7)).join('|');
   const r=await fetch(`https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json?lon=${lon}&lat=${lat}&resource=ign_rge_alti_wld&zonly=true`);
-  const j=await r.json();const z=j.elevations.map(e=>typeof e==='object'?e.z:e);
-  return z.map(v=>v<-1000?null:v);
+  const j=await r.json();return j.elevations.map(e=>typeof e==='object'?e.z:e).map(v=>v<-1000?null:v);
 }
-function offset(ll,dx,dy){const R=6378137;return L.latLng(ll.lat+dy/R*180/Math.PI,ll.lng+dx/(R*Math.cos(ll.lat*Math.PI/180))*180/Math.PI)}
-async function terrainLadder(){
-  S.zL=null;S.dev=null;showTerrain();
-  try{const c=S.ladder,d=4;
-    const z=await alti([c,offset(c,d,0),offset(c,-d,0),offset(c,0,d),offset(c,0,-d)]);
-    S.zL=z[0];
-    if(z.every(v=>v!=null)){const sx=(z[1]-z[2])/(2*d),sy=(z[3]-z[4])/(2*d);S.dev=Math.hypot(sx,sy)*100}
-  }catch(e){S.zL='err'}
-  autoDeniv();showTerrain();compute();
+// Pente du sol à l'engin (altimétrie IGN, 4 points à 4 m)
+async function geoSlope(ll){
+  GEO.slope=null;update();
+  try{const d=4,z=await alti([offsetLL(ll,d,0),offsetLL(ll,-d,0),offsetLL(ll,0,d),offsetLL(ll,0,-d)]);
+    if(z.every(v=>v!=null)){const p=Math.hypot((z[0]-z[1])/(2*d),(z[2]-z[3])/(2*d));GEO.slope=Math.atan(p)*180/Math.PI;
+      setEnvAuto('pente',GEO.slope<7?'a':GEO.slope<=14?'b':'c')}
+  }catch(e){}
+  update();
 }
-async function terrainTarget(){
-  S.zT=null;showTerrain();
-  try{S.zT=(await alti([S.target]))[0]}catch(e){S.zT='err'}
-  autoDeniv();showTerrain();compute();
-}
-function autoDeniv(){
-  if(typeof S.zL==='number'&&typeof S.zT==='number') setAuto('deniv',(S.zT-S.zL).toFixed(1));
-}
-function fixLL(c){ // [x,y] -> [lat,lng] quel que soit l'ordre des axes (France : lat 41-52)
-  return (c[0]>40&&c[0]<52&&!(c[1]>40&&c[1]<52))?[c[0],c[1]]:[c[1],c[0]];
-}
-function inPoly(pt,ring){let ins=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const[yi,xi]=ring[i],[yj,xj]=ring[j];
-  if(((yi>pt.lat)!==(yj>pt.lat))&&(pt.lng<(xj-xi)*(pt.lat-yi)/(yj-yi)+xi)) ins=!ins}return ins}
-async function building(ll){
-  S.bld=null;if(bldLayer){map.removeLayer(bldLayer);bldLayer=null}
-  showTerrain();
+// Bâtiment touché (BD TOPO)
+let bldLayer=null;
+async function geoBuilding(ll){
+  GEO.bld='load';renderBld();if(bldLayer){map.removeLayer(bldLayer);bldLayer=null}
   const d=0.00035,bb=[ll.lat-d,ll.lng-d,ll.lat+d,ll.lng+d].join(',');
   try{
     const r=await fetch(`https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=60&BBOX=${bb},urn:ogc:def:crs:EPSG::4326`);
     const j=await r.json();let best=null,bestD=1e9;
-    for(const f of j.features||[]){
-      const g=f.geometry;if(!g) continue;
+    for(const ft of j.features||[]){const g=ft.geometry;if(!g)continue;
       const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];
       for(const p of polys){const ring=p[0].map(fixLL);
-        if(inPoly(ll,ring)){best={f,rings:polys.map(q=>q[0].map(fixLL))};bestD=0;break}
-        for(const c of ring){const dd=map.distance(ll,c);if(dd<bestD&&dd<6){bestD=dd;best={f,rings:polys.map(q=>q[0].map(fixLL))}}}
-      }
-      if(bestD===0) break;
-    }
-    if(best){const pr=best.f.properties;
-      S.bld={h:pr.hauteur,et:pr.nombre_d_etages,usage:pr.usage_1,zmin:pr.altitude_minimale_sol,zmaxT:pr.altitude_maximale_toit};
-      bldLayer=L.polygon(best.rings,{color:'#c8102e',weight:2,fillOpacity:.15}).addTo(map);
-    } else S.bld='none';
-  }catch(e){S.bld='err'}
-  autoHeight();showTerrain();compute();
+        if(inPoly(ll,ring)){best={ft,rings:polys.map(q=>q[0].map(fixLL))};bestD=0;break}
+        for(const c of ring){const dd=map.distance(ll,c);if(dd<bestD&&dd<8){bestD=dd;best={ft,rings:polys.map(q=>q[0].map(fixLL))}}}}
+      if(bestD===0)break}
+    if(best){const pr=best.ft.properties||{};GEO.bld={h:pr.hauteur!=null?+pr.hauteur:null,et:pr.nombre_d_etages,usage:pr.usage_1};
+      bldLayer=L.polygon(best.rings,{color:'#ffd36b',weight:2,fillOpacity:.12}).addTo(map)}
+    else GEO.bld='none';
+  }catch(e){GEO.bld='err'}
+  renderBld();
 }
-function autoHeight(){
-  const t=$('cibleType').value;$('lEtage').style.display=t==='etage'?'':'none';
-  if(t==='gout'&&S.bld&&typeof S.bld==='object'&&S.bld.h!=null) setAuto('hCible',(+S.bld.h).toFixed(1));
-  if(t==='etage') setAuto('hCible',(+$('etage').value*P.hEt+P.allege).toFixed(1));
+function renderBld(){
+  const b=GEO.bld,el=$('bldBox');if(!b){el.innerHTML='';return}
+  if(b==='load'){el.innerHTML='<p class="note">Recherche du bâtiment (IGN)…</p>';return}
+  if(b==='none'||b==='err'){el.innerHTML=`<p class="note">${b==='none'?'Pas de bâtiment IGN à l\'endroit de la cible.':'Données bâtiment IGN indisponibles.'}</p>`;return}
+  el.innerHTML=`<div class="bld">🏢 <b>Bâtiment ciblé (IGN)</b> : ${b.h!=null?'hauteur ≈ '+f(b.h)+' m':'hauteur inconnue'}${b.et?' · '+b.et+' niveaux':''}${b.usage?' · '+b.usage.toLowerCase():''}
+   ${b.h!=null?`<button class="btn" id="useBld" style="margin-top:8px;width:100%">Utiliser ${f(b.h)} m</button>`:''}
+   <div class="note" style="margin-top:4px">Hauteur IGN approximative (bas du toit). À vérifier sur place.</div></div>`;
+  const u=$('useBld');if(u)u.onclick=()=>{S.h=Math.round(b.h*10)/10;$('h').value=S.h;update()};
 }
-function geom(){
-  if(S.ladder&&S.target){
-    setAuto('dist',(map.distance(S.ladder,S.target)+P.marge).toFixed(1));
-    if(line) map.removeLayer(line);line=L.polyline([S.ladder,S.target],{color:'#c8102e',weight:3}).addTo(map);
-  }
-  obstFromMap();linesCheck();
-  compute();
-}
-// champ auto : rempli tant que l'utilisateur ne l'a pas modifié à la main
-const manual={};
-['hCible','dist','deniv'].forEach(id=>$(id).addEventListener('input',()=>{manual[id]=true;compute()}));
-function setAuto(id,v){if(!manual[id]){$(id).value=v}}
-$('cibleType').onchange=()=>{manual.hCible=false;autoHeight();compute()};
-$('etage').oninput=()=>{manual.hCible=false;autoHeight();compute()};
-['charge','mission'].forEach(id=>$(id).onchange=compute);$('vent').oninput=compute;
-const devDeg=()=>S.dev==null?null:Math.atan(S.dev/100)*180/Math.PI;
-
-function showTerrain(){
-  const f=v=>v==null?'…':v==='err'?'n/d':typeof v==='number'?v.toFixed(1)+' m':v;
-  let b='—';if(S.bld==='none')b='aucun';else if(S.bld==='err')b='n/d';else if(S.bld)b=(S.bld.h!=null?(+S.bld.h).toFixed(1)+' m':'h inconnue')+(S.bld.et?` · ${S.bld.et} niv.`:'');
-  const dv=S.dev==null?(S.ladder?'…':'—'):devDeg().toFixed(1)+'° <small>('+S.dev.toFixed(0)+' %)</small>';
-  $('terrain').innerHTML=`
-   <div><span>Alt. sol échelle</span><b>${S.ladder?f(S.zL):'—'}</b></div>
-   <div><span>Alt. sol cible</span><b>${S.target?f(S.zT):'—'}</b></div>
-   <div><span>Dévers estimé</span><b>${dv}</b></div>
-   <div><span>Bâtiment (BD TOPO)</span><b>${S.target?b:'—'}</b></div>
-   ${S.bld&&S.bld.usage?`<div><span>Usage</span><b style="font-size:14px">${S.bld.usage}</b></div>`:''}`;
-}
-
-
-// ---------- Obstacles ----------
-const OT={arbre:{n:'Arbre',e:'🌳',g:1},bati:{n:'Bâti / mobilier',e:'🏠',g:1},vehicule:{n:'Véhicule',e:'🚗',g:1},
-  BT:{n:'Ligne BT',e:'⚡',g:1,el:1},HTA:{n:'Ligne HTA',e:'⚡',g:3,el:1},HTB:{n:'Ligne HTB',e:'⚡',g:5,el:1},cat:{n:'Caténaire tram/SNCF',e:'🚋',g:3,el:1}};
-const OBS=[];let obsSeq=0;
-['oType','vzType'].forEach(id=>Object.entries(OT).forEach(([k,v])=>$(id).add(new Option(`${v.e} ${v.n} (garde ${v.g} m)`,k))));
-function projX(ll){ // distance depuis l'axe, projetée sur l'axe échelle→cible
-  if(!S.ladder) return NaN;
-  if(!S.target) return map.distance(S.ladder,ll);
-  const c=map.options.crs,a=c.project(S.ladder),b=c.project(S.target),p=c.project(ll);
-  const ux=b.x-a.x,uy=b.y-a.y,n=Math.hypot(ux,uy);if(n<1e-6) return map.distance(S.ladder,ll);
-  const k=map.distance(S.ladder,S.target)/n;
-  return Math.max(0,((p.x-a.x)*ux+(p.y-a.y)*uy)/n*k);
-}
-function addObst(o){o.id=++obsSeq;OBS.push(o);
-  if(o.ll){o.m=L.marker(o.ll,{icon:icon(OT[o.t].e),draggable:true}).addTo(map);o.m.on('dragend',()=>{o.ll=o.m.getLatLng();o.x=projX(o.ll);renderObs();compute()})}
-  renderObs();compute();return o}
-function addObstAt(ll){const h=parseFloat($('oH').value);addObst({t:$('oType').value,ll,x:projX(ll),h:isNaN(h)?null:h,src:'carte'})}
-function obstFromMap(){OBS.forEach(o=>{if(o.ll) o.x=projX(o.ll)});renderObs()}
-$('oAdd').onclick=()=>{const x=parseFloat($('oDist').value),h=parseFloat($('oH').value);
-  if(isNaN(x)){alertMsg('Indiquez la distance de l\'obstacle, ou utilisez ⚡ Placer un obstacle sur la carte.');return}
-  addObst({t:$('oType').value,x,h:isNaN(h)?null:h,src:'saisie'});$('oDist').value='';$('oH').value=''};
-function alertMsg(t){$('lineInfo').textContent=t}
-function delObst(id){const i=OBS.findIndex(o=>o.id===id);if(i<0)return;if(OBS[i].m)map.removeLayer(OBS[i].m);OBS.splice(i,1);renderObs();compute()}
-function renderObs(){
-  if(!OBS.length){$('oList').innerHTML='<p class="hint">Aucun obstacle. Touchez « ⚡ Placer un obstacle » puis la carte, ou mesurez par visée.</p>';return}
-  let h='<table><tr><th style="text-align:left">Obstacle</th><th>Dist.</th><th>Haut.</th><th></th><th></th></tr>';
-  OBS.forEach(o=>{h+=`<tr><td style="text-align:left">${OT[o.t].e} ${OT[o.t].n}${o.src==='auto'?' <small>(auto)</small>':''}</td>
-   <td>${isNaN(o.x)?'—':o.x.toFixed(1)+' m'}</td>
-   <td><input data-h="${o.id}" type="number" step="0.1" value="${o.h??''}" placeholder="?" style="width:64px;padding:3px"></td>
-   <td>${o.photo?`<img data-ph="${o.id}" src="${o.photo}" style="width:44px;height:44px;object-fit:cover;border-radius:6px;cursor:pointer">`:`<button data-vz="${o.id}" style="padding:4px 8px">📷</button>`}</td>
-   <td><button data-del="${o.id}" style="padding:4px 8px">✕</button></td></tr>`});
-  $('oList').innerHTML=h+'</table>';
-  $('oList').querySelectorAll('[data-h]').forEach(i=>i.onchange=()=>{const o=OBS.find(x=>x.id==i.dataset.h);const v=parseFloat(i.value);o.h=isNaN(v)?null:v;compute()});
-  $('oList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delObst(+b.dataset.del));
-  $('oList').querySelectorAll('[data-vz]').forEach(b=>b.onclick=()=>openVisee(OBS.find(x=>x.id==b.dataset.vz)));
-  $('oList').querySelectorAll('[data-ph]').forEach(im=>im.onclick=()=>{$('phImg').src=im.src;$('phView').style.display='block'});
-}
-
-// ---------- Visée photo (clinomètre) ----------
-let vz={stream:null,buf:[],foot:null,top:null,obs:null,photo:null,h:null};
-function curAngle(){if(!vz.buf.length) return null;return vz.buf.reduce((a,b)=>a+b,0)/vz.buf.length}
-function onOri(e){if(e.beta==null) return;
-  const portrait=!screen.orientation||Math.abs(screen.orientation.angle||0)%180===0;
-  if(!portrait){$('vzAng').textContent='Passez en mode portrait';return}
-  vz.buf.push(e.beta-90);if(vz.buf.length>12) vz.buf.shift();
-  const a=curAngle();$('vzAng').textContent=`Angle : ${a>=0?'+':''}${a.toFixed(1)}°`}
-async function openVisee(obs,mode){
-  vz={mode:mode||'obs',stream:null,buf:[],foot:null,top:null,obs:obs||null,photo:null,h:null,dAuto:false,dMsg:''};
-  $('vzType').value=obs?obs.t:$('oType').value;
-  $('vzD').value=obs&&!isNaN(obs.x)?obs.x.toFixed(1):($('oDist').value||'');
-  const fac=vz.mode==='facade';$('vzType').parentElement.style.display=fac?'none':'';
-  if(fac){const d=parseFloat($('dist').value);$('vzD').value=isNaN(d)?'':Math.max(0,d-P.marge).toFixed(1)}
-  $('vzRes').textContent='';$('vzOk').disabled=true;$('vzFoot').textContent='1 · Viser le pied';$('vzTop').textContent='2 · Viser le sommet';
-  $('vzMsg').textContent='Tenez le téléphone verticalement. Visez le pied (la distance est alors estimée si vous la laissez vide), puis le sommet ou le câble.';
-  if(fac) $('vzMsg').textContent='Façade : visez le PIED DU MUR, puis la GOUTTIÈRE ou l\'appui de la fenêtre visée. Distance = votre distance horizontale au mur (vide = estimée par la visée du pied).';
-  $('vz').style.display='block';
-  try{ if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted') throw new Error('inclinaison refusée')}
-    window.addEventListener('deviceorientation',onOri);
-  }catch(e){$('vzMsg').textContent='Capteur d\'inclinaison indisponible ('+e.message+'). Autorisez « Mouvement et orientation » dans Safari.'}
-  try{vz.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('vzVid').srcObject=vz.stream}
-  catch(e){$('vzMsg').textContent='Caméra indisponible ('+e.message+'). La mesure d\'angle reste possible en visant à travers le bord du téléphone.'}
-}
-function closeVisee(){window.removeEventListener('deviceorientation',onOri);if(vz.stream) vz.stream.getTracks().forEach(t=>t.stop());$('vz').style.display='none'}
-$('vzClose').onclick=closeVisee;
-$('oVisee').onclick=()=>openVisee(null);
-$('fVisee').onclick=()=>openVisee(null,'facade');
-$('fPhoto').onclick=()=>{$('phImg').src=$('fPhoto').src;$('phView').style.display='block'};
-function vzCalc(){
-  const d=parseFloat($('vzD').value);if(isNaN(d)||d<=0){$('vzMsg').textContent='Indiquez votre distance horizontale à l\'obstacle (m).';return null}
-  if(vz.top==null) return null;
-  const r=x=>Math.tan(x*Math.PI/180);
-  return vz.foot!=null? d*(r(vz.top)-r(vz.foot)) : P.eyeH+d*r(vz.top);
-}
-$('vzFoot').onclick=()=>{const a=curAngle();if(a==null){$('vzMsg').textContent='Pas de mesure d\'angle.';return}vz.foot=a;$('vzFoot').textContent=`1 · Pied ${a.toFixed(1)}° ✓`;
-  // distance déduite de l'angle au pied (hauteur des yeux connue, sol plat)
-  if(a<-1&&($('vzD').value===''||vz.dAuto)){const d=P.eyeH/Math.tan(-a*Math.PI/180);vz.dAuto=true;$('vzD').value=d.toFixed(1);
-    const err=P.eyeH/Math.tan(-(a-1)*Math.PI/180);vz.dMsg=`Distance estimée par visée du pied : ${d.toFixed(1)} m (± ${Math.abs(d-err).toFixed(1)} m par degré d'erreur${d>15?' — au-delà de 15 m, préférez la distance mesurée sur la carte':''}).`}
-  else if(a>=-1&&$('vzD').value==='') vz.dMsg='Pied trop proche de l\'horizontale : distance impossible à déduire, saisissez-la.';
-  $('vzMsg').textContent=vz.dMsg||'';upd()};
-$('vzTop').onclick=()=>{const a=curAngle();if(a==null){$('vzMsg').textContent='Pas de mesure d\'angle.';return}vz.top=a;$('vzTop').textContent=`2 · Sommet ${a.toFixed(1)}° ✓`;snap();upd()};
-$('vzD').oninput=()=>{vz.dAuto=false;vz.dMsg='';upd()};
-function upd(){const h=vzCalc();if(h==null) return;vz.h=h;$('vzRes').textContent=`Hauteur ≈ ${h.toFixed(1)} m`;$('vzOk').disabled=false;
-  $('vzMsg').textContent=(vz.dMsg?vz.dMsg+' ':'')+(vz.foot==null?`Calcul avec yeux à ${P.eyeH} m (sol supposé plat). Visez aussi le pied pour plus de précision.`:vz.dAuto?'':'Mesure pied + sommet : indépendante de la hauteur des yeux.')}
-function snap(){const v=$('vzVid');if(!v.videoWidth) {vz.photo=null;return}
-  const w=640,h=Math.round(v.videoHeight*w/v.videoWidth),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
-  g.drawImage(v,0,0,w,h);vz.snapCanvas=c}
-function finishPhoto(){const c=vz.snapCanvas;if(!c) return null;const g=c.getContext('2d'),w=c.width,h=c.height;
-  // la croix est à 42 % de la hauteur de l'écran ; approximation sur l'image
-  const cx=w/2,cy=h*0.42;g.strokeStyle='#ff3b3b';g.lineWidth=3;g.beginPath();g.moveTo(cx-24,cy);g.lineTo(cx+24,cy);g.moveTo(cx,cy-24);g.lineTo(cx,cy+24);g.stroke();
-  g.fillStyle='#000a';g.fillRect(0,h-40,w,40);g.fillStyle='#fff';g.font='bold 20px system-ui';
-  const t=vz.mode==='facade'?{e:'🏢',n:'Façade'}:OT[$('vzType').value];g.fillText(`${t.e} ${t.n} — h ≈ ${vz.h.toFixed(1)} m à ${parseFloat($('vzD').value).toFixed(1)} m`,10,h-13);
-  return c.toDataURL('image/jpeg',0.7)}
-$('vzOk').onclick=()=>{const ph=finishPhoto();const t=$('vzType').value,d=parseFloat($('vzD').value);
-  if(vz.mode==='facade'){const h=+vz.h.toFixed(1);$('cibleType').value='manu';$('lEtage').style.display='none';$('hCible').value=h;manual.hCible=true;
-    if(ph){$('fPhoto').src=ph;$('fPhoto').style.display=''}
-    $('fInfo').textContent=`Façade mesurée : ${h} m${vz.foot==null?' (sans visée du pied : yeux à '+P.eyeH+' m)':''}.`;closeVisee();compute();return}
-  if(vz.obs){vz.obs.h=+vz.h.toFixed(1);vz.obs.t=t;if(ph) vz.obs.photo=ph;if(isNaN(vz.obs.x)) vz.obs.x=d;if(vz.obs.m) vz.obs.m.setIcon(icon(OT[t].e));renderObs();compute()}
-  else addObst({t,x:d,h:+vz.h.toFixed(1),photo:ph,src:'visée'});
-  closeVisee()};
-
-// ---------- Lignes électriques (IGN BD TOPO + Enedis open data) ----------
-const LINES={layer:L.layerGroup().addTo(map),items:[],near:[],key:null};
-async function loadLines(){
-  if(!S.ladder) return;const c=S.ladder,key=c.lat.toFixed(4)+','+c.lng.toFixed(4);if(key===LINES.key) return;LINES.key=key;
-  LINES.layer.clearLayers();LINES.items=[];$('lineInfo').textContent='Recherche des lignes électriques autour de l\'échelle…';
-  const R=80,d=R/111320,dl=d/Math.cos(c.lat*Math.PI/180),bb=[c.lat-d,c.lng-dl,c.lat+d,c.lng+dl].join(',');
-  const jobs=[];
-  // IGN : lignes HTB
-  jobs.push(fetch(`https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:ligne_electrique&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=100&BBOX=${bb},urn:ogc:def:crs:EPSG::4326`)
-    .then(r=>r.json()).then(j=>(j.features||[]).forEach(f=>pushLine(f.geometry,'HTB',(f.properties||{}).voltage||'HTB','IGN'))).catch(()=>{}));
-  // Enedis : HTA et BT aériennes
+// Lignes électriques aériennes (IGN HTB + Enedis HTA/BT)
+let linesLayer=null;
+async function geoLines(c){
+  const key=c.lat.toFixed(4)+','+c.lng.toFixed(4);if(key===GEO.linesKey){linesCheck();return}GEO.linesKey=key;
+  if(!linesLayer)linesLayer=L.layerGroup().addTo(map);linesLayer.clearLayers();GEO.lines=[];GEO.lineTxt='Recherche des lignes électriques…';update();
+  const R=100,d=R/111320,dl=d/Math.cos(c.lat*Math.PI/180),bb=[c.lat-d,c.lng-dl,c.lat+d,c.lng+dl].join(',');
+  const jobs=[fetch(`https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:ligne_electrique&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=100&BBOX=${bb},urn:ogc:def:crs:EPSG::4326`)
+    .then(r=>r.json()).then(j=>(j.features||[]).forEach(ft=>pushLine(ft.geometry,'HTB'))).catch(()=>{})];
   for(const [ds,t] of [['reseau-hta','HTA'],['reseau-bt','BT']]){
     const w=encodeURIComponent(`within_distance(geo_shape, geom'POINT(${c.lng} ${c.lat})', ${R}m)`);
     jobs.push((async()=>{for(const host of ['https://opendata.enedis.fr','https://data.enedis.fr']){
-      try{const r=await fetch(`${host}/api/explore/v2.1/catalog/datasets/${ds}/records?where=${w}&limit=100`);if(!r.ok) continue;
-        const j=await r.json();(j.results||[]).forEach(rec=>{const g=findGeom(rec);if(g) pushLine(g,t,t,'Enedis')});return}catch(e){}}})());
+      try{const r=await fetch(`${host}/api/explore/v2.1/catalog/datasets/${ds}/records?where=${w}&limit=100`);if(!r.ok)continue;
+        const j=await r.json();(j.results||[]).forEach(rec=>pushLine(findGeom(rec),t));return}catch(e){}}})());
   }
-  await Promise.all(jobs);
-  const n={HTB:0,HTA:0,BT:0};LINES.items.forEach(l=>n[l.t]++);
-  $('lineInfo').textContent=LINES.items.length?`Lignes aériennes trouvées dans un rayon de ${R} m : ${n.HTB} HTB, ${n.HTA} HTA, ${n.BT} BT (IGN / Enedis, à confirmer visuellement).`:`Aucune ligne aérienne connue dans un rayon de ${R} m (IGN / Enedis) — vérifiez quand même visuellement.`;
-  linesCheck();compute();
+  await Promise.all(jobs);linesCheck();
 }
-function findGeom(o){if(!o||typeof o!=='object') return null;if(o.type&&o.coordinates) return o;if(o.geometry&&o.geometry.coordinates) return o.geometry;
-  for(const k in o){const g=findGeom(o[k]);if(g&&/Line/.test(g.type)) return g}return null}
-function pushLine(g,t,label,src){if(!g) return;const parts=g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[];
-  const col={HTB:'#7b2cbf',HTA:'#e8590c',BT:'#f2c200'}[t];
-  parts.forEach(pt=>{const ll=pt.map(fixLL).map(x=>L.latLng(x[0],x[1]));LINES.items.push({t,ll,label,src});
-    L.polyline(ll,{color:col,weight:4,opacity:.9,dashArray:t==='BT'?'6 5':null}).bindPopup(`⚡ ${t} (${label}) — source ${src}`).addTo(LINES.layer)})}
-function segInter(p1,p2,p3,p4){const d=(p2.x-p1.x)*(p4.y-p3.y)-(p2.y-p1.y)*(p4.x-p3.x);if(Math.abs(d)<1e-9) return null;
-  const t=((p3.x-p1.x)*(p4.y-p3.y)-(p3.y-p1.y)*(p4.x-p3.x))/d,u=((p3.x-p1.x)*(p2.y-p1.y)-(p3.y-p1.y)*(p2.x-p1.x))/d;
-  return t>=0&&t<=1&&u>=0&&u<=1?t:null}
+function findGeom(o){if(!o||typeof o!=='object')return null;if(o.type&&o.coordinates)return o;if(o.geometry&&o.geometry.coordinates)return o.geometry;
+  for(const k in o){const g=findGeom(o[k]);if(g&&/Line/.test(g.type))return g}return null}
+function pushLine(g,t){if(!g)return;const parts=g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[];
+  const col={HTB:'#b388ff',HTA:'#ff8a3d',BT:'#ffe14d'}[t];
+  parts.forEach(pt=>{const ll=pt.map(fixLL).map(x=>L.latLng(x[0],x[1]));GEO.lines.push({t,ll});
+    L.polyline(ll,{color:col,weight:4,opacity:.95,dashArray:t==='BT'?'6 5':null}).bindPopup(`⚡ Ligne ${t} (garde ${GARDE[t]} m)`).addTo(linesLayer)})}
 function segDist(p,a,b){const vx=b.x-a.x,vy=b.y-a.y,l=vx*vx+vy*vy;let t=l?((p.x-a.x)*vx+(p.y-a.y)*vy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p.x-a.x-t*vx,p.y-a.y-t*vy)}
+function segInter(p1,p2,p3,p4){const d=(p2.x-p1.x)*(p4.y-p3.y)-(p2.y-p1.y)*(p4.x-p3.x);if(Math.abs(d)<1e-9)return false;
+  const t=((p3.x-p1.x)*(p4.y-p3.y)-(p3.y-p1.y)*(p4.x-p3.x))/d,u=((p3.x-p1.x)*(p2.y-p1.y)-(p3.y-p1.y)*(p2.x-p1.x))/d;return t>=0&&t<=1&&u>=0&&u<=1}
 function linesCheck(){
-  LINES.near=[];if(!S.ladder||!S.target||!LINES.items.length) return;
-  const c=map.options.crs,A=c.project(S.ladder),B=c.project(S.target),D=map.distance(S.ladder,S.target),k=D/(Math.hypot(B.x-A.x,B.y-A.y)||1);
-  // retirer les obstacles auto précédents
-  for(let i=OBS.length-1;i>=0;i--) if(OBS[i].src==='auto'&&OBS[i].h==null){if(OBS[i].m)map.removeLayer(OBS[i].m);OBS.splice(i,1)}
-  LINES.items.forEach(l=>{const P_=l.ll.map(x=>c.project(x));let cross=null,near=Infinity;
-    for(let i=0;i<P_.length-1;i++){const t=segInter(A,B,P_[i],P_[i+1]);if(t!=null) cross=cross==null?t:Math.min(cross,t);
-      near=Math.min(near,segDist(P_[i],A,B)*k,segDist(P_[i+1],A,B)*k,segDist(A,P_[i],P_[i+1])*k,segDist(B,P_[i],P_[i+1])*k)}
-    if(cross!=null){const x=cross*D;
-      if(!OBS.some(o=>o.t===l.t&&Math.abs(o.x-x)<1.5)){const ll=L.latLng(S.ladder.lat+(S.target.lat-S.ladder.lat)*cross,S.ladder.lng+(S.target.lng-S.ladder.lng)*cross);
-        const o={id:++obsSeq,t:l.t,x,h:null,src:'auto',ll};OBS.push(o);o.m=L.marker(ll,{icon:icon('⚡')}).addTo(map)}}
-    else if(near<OT[l.t].g+3) LINES.near.push(`⚡ Ligne ${l.t} à ≈ ${near.toFixed(1)} m de l'axe échelle–cible (garde ${OT[l.t].g} m) : surveiller le pivotement.`)});
-  renderObs();
+  GEO.lineMsg=[];GEO.lineTxt='';
+  if(!GEO.lines.length){if(GEO.linesKey){GEO.lineTxt='Aucune ligne aérienne connue à moins de 100 m (IGN / Enedis) : vérifier quand même à vue.';setEnvAuto('lignes','n')}update();return}
+  const crs=map.options.crs,pts=[];if(tgt)pts.push(['de la cible',tgt.getLatLng()]);if(eng)pts.push(['de l\'engin',eng.getLatLng()]);
+  const k=1/Math.cos((pts[0]?pts[0][1].lat:45)*Math.PI/180); // échelle Mercator → mètres
+  let close=false;const seen={};
+  GEO.lines.forEach(l=>{const P=l.ll.map(x=>crs.project(x));let best=Infinity,where='';
+    pts.forEach(([nm,ll])=>{const q=crs.project(ll);for(let i=0;i<P.length-1;i++){const dd=segDist(q,P[i],P[i+1])/k;if(dd<best){best=dd;where=nm}}});
+    let cross=false;if(tgt&&eng){const A=crs.project(eng.getLatLng()),B=crs.project(tgt.getLatLng());for(let i=0;i<P.length-1;i++)if(segInter(A,B,P[i],P[i+1]))cross=true}
+    if(cross){const key='x'+l.t;if(!seen[key]){seen[key]=1;GEO.lineMsg.push(`Ligne ${l.t} entre l'engin et la cible : garde ${GARDE[l.t]} m minimum`)}close=true}
+    else if(best<30){const key=l.t;if(!seen[key]||seen[key]>best){seen[key]=best}close=true}
+  });
+  Object.entries(seen).forEach(([t,d])=>{if(t[0]!=='x')GEO.lineMsg.push(`Ligne ${t} à environ ${f(d)} m (garde ${GARDE[t]} m)`)});
+  const n={HTB:0,HTA:0,BT:0};GEO.lines.forEach(l=>n[l.t]++);
+  GEO.lineTxt=close?'Lignes détectées à proximité (IGN / Enedis) : voir la carte':`Lignes connues à plus de 30 m (${['HTB','HTA','BT'].filter(t=>n[t]).join(', ')})`;
+  setEnvAuto('lignes',close?'o':'n');update();
 }
-// ---------- Modèle géométrique (obstacles, vent, lance — estimation) ----------
-function solve(R,H,obst,lim){
-  let best=null;
-  for(let phi=-P.phiMin;phi<=90;phi+=0.5){
-    const r=phi*Math.PI/180,ax=R-P.la*Math.cos(r),ay=H-P.la*Math.sin(r);
-    const L_=Math.hypot(ax,ay-P.hp),th=Math.atan2(ay-P.hp,ax)*180/Math.PI,bend=th-phi;
-    if(L_<P.Lmin||L_>P.Lmax||th<P.tmin||th>Math.min(P.tmax,lim.tmax)||bend<-0.01||bend>P.bmax) continue;
-    if(L_+P.la>lim.Ltot+0.01) continue;
-    let worst=Infinity,clear=Infinity,crit=null;
-    for(const o of (obst||[])){ if(o.x>=R) continue;
-      const segs=[[0,P.hp,ax,ay],[ax,ay,R,H]];let c=Infinity;
-      for(const[x1,y1,x2,y2]of segs){const lo=Math.min(x1,x2),hi=Math.max(x1,x2);
-        if(o.x>=lo&&o.x<=hi&&hi>lo){const y=y1+(y2-y1)*(o.x-x1)/(x2-x1);c=Math.min(c,o.el?Math.abs(y-o.h):y-o.h)}}
-      if(c-o.garde<worst){worst=c-o.garde;clear=c;crit=o}}
-    const ok=worst>=0;
-    const score=(ok?0:1000)+bend*0.2-Math.min(worst,5);
-    if(!best||score<best.score) best={th,phi,bend,L:L_,ax,ay,clear,crit,ok,score};
-  }
-  return best;
-}
-
-// ---------- Calcul principal ----------
-let faceMap=null,rings=[];
-function drawRings(f,pl){
-  rings.forEach(r=>map.removeLayer(r));rings=[];
-  if(!S.ladder||!f||!pl||pl.ko) return;
-  const o=offOf(f),a=pl.min+o;
-  if(pl.max==null) rings.push(L.circle(S.ladder,{radius:a+1,color:'#1a7f37',weight:2,fillOpacity:.07}).addTo(map));
-  rings.push(L.circle(S.ladder,{radius:a,color:'#c8102e',weight:1.5,dashArray:'5 5',fill:false}).addTo(map));
-  if(pl.max!=null) rings.push(L.circle(S.ladder,{radius:pl.max+o,color:'#1a7f37',weight:2,fillColor:'#1a7f37',fillOpacity:.07}).addTo(map));
-}
-
-function faceEval(f,D,H,Hd,col,mis){
-  if(col<0) return {f,pl:{ko:'charge > 5 personnes'}};
-  const pl=plage(f,f.art?H:Hd,col);
-  if(pl.ko) return {f,pl};
-  if(mis==='lance'&&f.id==='AR') return {f,pl:{ko:'pas de lance en face arrière (FR 10)'}};
-  const o=offOf(f),dmin=pl.min+o,dmax=pl.max==null?null:pl.max+o;
-  if(isNaN(D)) return {f,pl,dmin,dmax};
-  let st,msg,m;
-  if(D<dmin){st='ko';msg=`trop près : reculer de ${(dmin-D).toFixed(1)} m`}
-  else if(f.art){const e=D-dmin; if(e<=1){st='ok';m=1-e;msg='possible (parc 75°, articulé 90°)'}
-    else if(e<=1.5){st='warn';m=0;msg=`à ${e.toFixed(1)} m de la position idéale`}
-    else{st='ko';msg=`trop loin pour la rue étroite (+${e.toFixed(1)} m) : autre face`}}
-  else if(D>dmax){st='ko';msg=`trop loin : avancer de ${(D-dmax).toFixed(1)} m`}
-  else{m=Math.min(D-dmin,dmax-D);st=m<1?'warn':'ok';msg=`marge ${m.toFixed(1)} m`}
-  return {f,pl,dmin,dmax,st,msg,m};
-}
-function ctx(){ // paramètres courants (hauteur, colonne de charge, mission)
-  const hc=parseFloat($('hCible').value),dn=parseFloat($('deniv').value)||0,H=hc+dn;
-  const mis=$('mission').value,ch=$('charge').value;let col;
-  if(ch==='A') col=5; else{const n=+ch+(mis==='lance'?2:0);col=n>5?-1:colIndex(n)}
-  return {hc,H,Hd:Math.max(H,3),mis,col};
-}
-
-// ---------- Proposition d'emplacement ----------
-let ghost=null,zoneT=[];
-const PREF={LG:3,AR:2,AV:1.5,LP:1,ART:0.5};
-function clearProp(){if(ghost){map.removeLayer(ghost);ghost=null}zoneT.forEach(z=>map.removeLayer(z));zoneT=[]}
+// Proposition d'emplacement sur les voies (BD TOPO)
+let ghost=null;
+const PREF={lgs:3,far:2,fav:1.5,lps:1};
 async function proposer(){
-  const info=$('propInfo');clearProp();
-  if(!S.target){info.textContent='Placez d\'abord la cible 🎯 sur la façade.';return}
-  const c=ctx();if(isNaN(c.hc)){info.textContent='Indiquez la hauteur à atteindre.';return}
+  const info=$('propInfo');if(ghost){map.removeLayer(ghost);ghost=null}
+  if(!tgt){info.textContent='Placez d\'abord la cible 🎯 sur la façade.';return}
+  if(!(S.h>0)||!S.pers){info.textContent='Renseignez la hauteur (étape 1) et la mission (étape 2).';return}
   info.textContent='Recherche des voies autour de la cible (IGN)…';
-  // zone théorique autour de la cible (meilleure face latérale grande stab, sinon première possible)
-  const ref=FACES.map(f=>faceEval(f,NaN,c.H,c.Hd,c.col,c.mis)).find(r=>!r.pl.ko&&r.dmax!=null);
-  if(ref){zoneT.push(L.circle(S.target,{radius:ref.dmax-P.marge,color:'#1f6feb',weight:1.5,fillColor:'#1f6feb',fillOpacity:.08,dashArray:'6 4'}).addTo(map));
-          zoneT.push(L.circle(S.target,{radius:Math.max(.5,ref.dmin-P.marge),color:'#1f6feb',weight:1,fill:false}).addTo(map))}
-  // voies BD TOPO
-  const t=S.target,d=0.0005,bb=[t.lat-d,t.lng-d*1.4,t.lat+d,t.lng+d*1.4].join(',');
-  let lines=[];
-  try{
-    const r=await fetch(`https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:troncon_de_route&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=200&BBOX=${bb},urn:ogc:def:crs:EPSG::4326`);
+  const t=tgt.getLatLng(),d=0.0005,bb=[t.lat-d,t.lng-d*1.4,t.lat+d,t.lng+d*1.4].join(',');let lines=[];
+  try{const r=await fetch(`https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:troncon_de_route&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=200&BBOX=${bb},urn:ogc:def:crs:EPSG::4326`);
     const j=await r.json();
-    for(const f of j.features||[]){const pr=f.properties||{},nat=(pr.nature||'')+'';
-      if(/sentier|escalier|cyclable|bac|liaison|piste/i.test(nat)) continue;
-      if((+pr.position_par_rapport_au_sol||0)<0) continue;
-      const g=f.geometry;if(!g) continue;
+    for(const ft of j.features||[]){const pr=ft.properties||{};if(/sentier|escalier|cyclable|bac|liaison|piste/i.test(pr.nature||''))continue;
+      if((+pr.position_par_rapport_au_sol||0)<0)continue;const g=ft.geometry;if(!g)continue;
       const parts=g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[];
-      for(const part of parts) lines.push({pts:part.map(fixLL).map(x=>L.latLng(x[0],x[1])),larg:pr.largeur_de_chaussee!=null?+pr.largeur_de_chaussee:null,nom:pr.nom_1_gauche||pr.nom_1_droite||pr.cpx_toponyme_route_nommee||''});
-    }
+      parts.forEach(p=>lines.push({pts:p.map(fixLL).map(x=>L.latLng(x[0],x[1])),larg:pr.largeur_de_chaussee!=null?+pr.largeur_de_chaussee:null,nom:pr.nom_1_gauche||pr.nom_1_droite||''}))}
   }catch(e){}
-  if(!lines.length){info.textContent='Voies IGN indisponibles : placez le 🚒 dans la zone bleue autour de la cible (entre les deux cercles).';return}
-  // échantillonnage des voies tous les 0,5 m
-  let best=null;
-  for(const ln of lines){
-    for(let i=0;i<ln.pts.length-1;i++){
-      const A=ln.pts[i],B=ln.pts[i+1],len=map.distance(A,B);if(len<0.1) continue;
-      const pa=map.options.crs.project(A),pb=map.options.crs.project(B);
-      const ux=(pb.x-pa.x),uy=(pb.y-pa.y),un=Math.hypot(ux,uy);
-      for(let k=0;k<=len;k+=0.5){const q=k/len,C=L.latLng(A.lat+(B.lat-A.lat)*q,A.lng+(B.lng-A.lng)*q);
-        const D=map.distance(C,t)+P.marge;if(D>30) continue;
-        const pc=map.options.crs.project(C),pt=map.options.crs.project(t);
-        const vx=pt.x-pc.x,vy=pt.y-pc.y,vn=Math.hypot(vx,vy)||1;
-        const sin=Math.abs((ux*vy-uy*vx)/(un*vn)); // 1 = cible sur le côté du véhicule
-        for(const f of FACES){
-          if(f.id==='LG'&&ln.larg!=null&&ln.larg<4.5) continue;
-          if((f.id==='LG'||f.id==='LP'||f.id==='ART')&&sin<0.6) continue;
-          if((f.id==='AV'||f.id==='AR')&&sin>0.8) continue;
-          const r=faceEval(f,D,c.H,c.Hd,c.col,c.mis);if(r.st!=='ok'&&r.st!=='warn') continue;
-          const score=(r.st==='ok'?10:0)+Math.min(r.m||0,3)*2+PREF[f.id]-D*0.05;
-          if(!best||score>best.score) best={score,C,D,r,ln};
-        }
-      }
-    }
-  }
-  if(!best){info.textContent='Aucune position sur les voies proches ne convient pour cette hauteur et cette charge. Zone théorique en bleu autour de la cible.';return}
-  ghost=L.marker(best.C,{icon:L.divIcon({className:'',html:'<div style="font-size:30px;line-height:30px;opacity:.75;filter:drop-shadow(0 0 4px #1f6feb)">🚒</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map);
-  ghost.bindPopup(`<b>Emplacement proposé</b><br>${best.r.f.nom}<br>Distance ${best.D.toFixed(1)} m — ${best.r.msg}${best.ln.nom?'<br>'+best.ln.nom:''}<br><button id="useProp" style="margin-top:6px">Placer l'échelle ici</button>`).openPopup();
+  if(!lines.length){info.textContent='Voies IGN indisponibles : placez l\'engin dans l\'anneau vert autour de la cible.';return}
+  const crs=map.options.crs,pt=crs.project(t);let best=null;
+  for(const ln of lines)for(let i=0;i<ln.pts.length-1;i++){
+    const A=ln.pts[i],B=ln.pts[i+1],len=map.distance(A,B);if(len<0.1)continue;
+    const pa=crs.project(A),pb=crs.project(B),ux=pb.x-pa.x,uy=pb.y-pa.y,un=Math.hypot(ux,uy);
+    for(let s_=0;s_<=len;s_+=0.5){const q=s_/len,C=L.latLng(A.lat+(B.lat-A.lat)*q,A.lng+(B.lng-A.lng)*q),D=map.distance(C,t);if(D>30)continue;
+      const pc=crs.project(C),vx=pt.x-pc.x,vy=pt.y-pc.y,sin=Math.abs((ux*vy-uy*vx)/(un*(Math.hypot(vx,vy)||1)));
+      for(const m of MODES){if(m.rue)continue;
+        if(m.id==='lgs'&&ln.larg!=null&&ln.larg<4.5)continue;
+        if((m.id==='lgs'||m.id==='lps')&&sin<0.6)continue;
+        if((m.id==='fav'||m.id==='far')&&sin>0.8)continue;
+        const r=evalMode(m,D,'tour');if(r.etat!=='ok')continue;
+        const score=Math.min(r.m,3)*2+PREF[m.id]-D*0.05;if(!best||score>best.score)best={score,C,D,m,r,ln}}}}
+  if(!best){info.textContent='Aucune position sur les voies proches ne convient pour cette hauteur et cette charge.';return}
+  ghost=L.marker(best.C,{icon:L.divIcon({className:'',html:'<div style="font-size:30px;line-height:30px;filter:drop-shadow(0 0 4px #1f6feb)">🚒</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map);
   map.panTo(best.C);
-  info.innerHTML=`Proposé : <b>${best.r.f.nom}</b>, axe tourelle à ${best.D.toFixed(1)} m de la cible (${best.r.msg})${best.ln.larg?`, chaussée ≈ ${best.ln.larg} m`:''}. Vérifiez sur la vue satellite : place pour la stabilisation, arbres, véhicules garés, lignes.`;
-  setTimeout(()=>{const b=document.getElementById('useProp');if(b) b.onclick=()=>{setLadder(best.C);clearProp();info.textContent='Échelle placée sur l\'emplacement proposé.'}},50);
-  ghost.on('popupopen',()=>{const b=document.getElementById('useProp');if(b) b.onclick=()=>{setLadder(best.C);clearProp();info.textContent='Échelle placée sur l\'emplacement proposé.'}});
+  info.innerHTML=`Proposé : <b>${best.m.nom}</b>, axe tourelle à ${f(best.D)} m de la cible${best.ln.nom?' ('+best.ln.nom+')':''}${best.ln.larg?', chaussée ≈ '+f(best.ln.larg)+' m':''}. Vérifiez sur la photo : place pour les stabilisateurs, arbres, véhicules garés.<br><button class="btn" id="useProp" style="margin-top:8px;width:100%">🚒 Placer l'engin ici</button>`;
+  $('useProp').onclick=()=>{S.ref='tour';S.sel=best.m.id;S.userSel=true;map.removeLayer(ghost);ghost=null;setEng(best.C,true);info.textContent=`Engin placé : ${best.m.nom}, distance mesurée depuis l'axe tourelle.`};
 }
 
-function compute(){
-  const D=parseFloat($('dist').value),hc=parseFloat($('hCible').value),dn=parseFloat($('deniv').value)||0;
-  const V=$('verdict'),U=$('reasons');U.innerHTML='';$('faces').innerHTML='';
-  if(isNaN(hc)){V.className='';V.textContent='Indiquez la hauteur à atteindre';drawSide();drawRings();return}
-  const H=hc+dn,Hd=Math.max(H,3);
-  const mis=$('mission').value,ch=$('charge').value,vent=parseFloat($('vent').value)||0;
-  const reasons=[];let level='ok';
-  const add=(t,l)=>{reasons.push([t,l]);if(l==='ko')level='ko';else if(l==='warn'&&level==='ok')level='warn'};
-
-  // colonne de charge
-  let col,nP=null;
-  if(ch==='A') col=5;
-  else{nP=+ch+(mis==='lance'?2:0);col=nP>5?-1:colIndex(nP)}
-  if(mis==='lance'&&ch!=='A') add(`Lance : colonne en eau ≈ 200 kg comptée comme 2 personnes → colonne « ${nP>5?'>5h':nP+'h'} » du diagramme.`,nP>5?'ko':null);
-
-  // évaluation par face
-  const res=FACES.map(f=>faceEval(f,D,H,Hd,col,mis));
-  const oks=res.filter(r=>r.st==='ok'),warns=res.filter(r=>r.st==='warn');
-  let faceLevel=oks.length?'ok':warns.length?'warn':'ko';
-  if(isNaN(D)) faceLevel='ko';
-  if(faceLevel==='warn') level='warn'; if(faceLevel==='ko') level='ko';
-
-  // tableau des faces
-  let t=`<tr><th style="text-align:left">Face</th><th>Zone depuis l'axe</th><th>État</th></tr>`;
-  res.forEach((r,i)=>{
-    const z=r.pl.ko?'—':`${r.dmax==null?'≈ '+r.dmin.toFixed(1)+' m (fixe)':r.dmin.toFixed(1)+' → '+r.dmax.toFixed(1)+' m'}`;
-    const e=r.pl.ko?`<span class="tko">✕ ${r.pl.ko}</span>`:isNaN(D)?'—':`<span class="t${r.st}">${r.st==='ko'?'✕':r.st==='warn'?'⚠':'✓'} ${r.msg}</span>`;
-    t+=`<tr data-i="${i}" style="cursor:pointer${faceMap===i?';background:var(--bg)':''}"><td style="text-align:left">${r.f.nom}</td><td>${z}</td><td>${e}</td></tr>`;
-  });
-  $('faces').innerHTML=t+`<tr><td colspan="3" class="hint">Touchez une face pour l'afficher sur la carte (cercles : rouge = portée mini, vert = portée maxi).</td></tr>`;
-  $('faces').querySelectorAll('tr[data-i]').forEach(tr=>tr.onclick=()=>{faceMap=+tr.dataset.i;compute()});
-
-  const best=oks[0]||warns[0];
-  const shown=faceMap!=null?res[faceMap]:(best||res[0]);
-  drawRings(shown.f,shown.pl);
-
-  if(H>30) add(`Hauteur ${H.toFixed(1)} m au-delà du diagramme (30 m maxi, portée 3 à 4 m).`,'ko');
-  if(H<0) add(`Cible ${Math.abs(H).toFixed(1)} m sous le niveau de l'échelle : travail en négatif hors diagramme (FR 7) — aire ≤ 3° de dévers, distance vérins–bord ≥ ${(Math.abs(H)/2).toFixed(1)} m, ne pas développer pour accéder à la zone.`,'warn');
-  if(!isNaN(D)&&best) add(`Faces possibles : ${[...oks,...warns].map(r=>r.f.nom.toLowerCase()).join(', ')}.`);
-  if(!isNaN(D)&&!best){
-    const near=res.filter(r=>!r.pl.ko&&r.dmin!=null).map(r=>({r,d:D<r.dmin?r.dmin-D:r.dmax!=null?D-r.dmax:D-r.dmin-1})).sort((a,b)=>a.d-b.d)[0];
-    add(near?`Aucune face ne convient à ${D.toFixed(1)} m. Le plus proche : ${near.r.f.nom.toLowerCase()} (${near.r.msg}).`:'Aucune face ne convient pour cette hauteur et cette charge.','ko');
-  }
-  if(ch==='A') add('Appui (FR 9) : plateforme en appui sur une surface résistante (attention aux rambardes), 2 personnes par plan.','warn');
-
-  // contraintes complémentaires
-  const obsOK=OBS.filter(o=>o.h!=null&&!isNaN(o.x));
-  const obst=obsOK.length?obsOK.map(o=>({x:o.x,h:o.h,garde:OT[o.t].g,el:!!OT[o.t].el,o})):null;
-  OBS.filter(o=>o.h==null).forEach(o=>add(`${OT[o.t].e} ${OT[o.t].n} à ${o.x.toFixed(1)} m : hauteur à mesurer (📷 visée).`,'warn'));
-  let Ltot=P.Lmax+P.la,tmax=P.tmax,fv=1;
-  if(vent>45){fv=Math.max(0,1-(vent-45)/35);Ltot*=fv}
-  if(mis==='lance'){Ltot=Math.min(Ltot,P.lLen);tmax=Math.min(tmax,P.lAng)}
-  let sol=null;
-  if(!isNaN(D)&&(obst||vent>45||mis==='lance')){
-    sol=solve(D,H,obst,{Ltot,tmax});
-    if(!sol) add(`Estimation géométrique : position nacelle non atteignable avec ${mis==='lance'?`la lance (≤ ${P.lLen} m, ≤ ${P.lAng}°)`:''}${vent>45?` longueur réduite par le vent (${Ltot.toFixed(1)} m)`:''}.`,'ko');
-    else if(obst&&!sol.ok){const o=sol.crit.o;add(`${OT[o.t].e} ${OT[o.t].n} à ${o.x.toFixed(1)} m (h ${o.h.toFixed(1)} m) : garde de ${OT[o.t].g} m non tenue, même en articulant (estimation).`,'ko')}
-    else if(obst) add(`Obstacles : garde mini ≈ ${Math.min(sol.clear,99).toFixed(1)} m${sol.crit?' ('+OT[sol.crit.o.t].n.toLowerCase()+')':''}, articulation ${sol.bend<1?'non utilisée':'≈ '+sol.bend.toFixed(0)+'°'} (estimation).`);
-  }
-  if(OBS.some(o=>OT[o.t].el)) add('Ligne aérienne : Detect Line / Sky Nacelle ne remplacent pas la vigilance (FR 4-5) ; pas de détection du courant continu (tram, SNCF).','warn');
-  (LINES.near||[]).forEach(t=>add(t,'warn'));
-
-  const dd=devDeg();
-  if(dd!=null){
-    const tx=`Pente/dévers estimé ${dd.toFixed(1)}°`;
-    if(dd>P.dev3) add(`${tx} > ${P.dev3}° : fonctionnement interdit, risque de décrochage.`,'ko');
-    else if(dd>P.dev2) add(`${tx} : en pente → stabilisation manuelle (FR 2) ; en dévers → faces latérales uniquement (FR 3). Cales interdites, stabilisation maxi.`,'warn');
-    else if(dd>P.dev1) add(`${tx} : cales interdites, stabilisation maxi obligatoire ; en pente, moteur vers le sommet.`,'warn');
-    else add(`${tx} : correction automatique (≤ ${P.dev1}° + 3° plateforme).`);
-    if(H<0&&dd>3) add('Travail en négatif : aire de manœuvre limitée à 3° de dévers (FR 7).','ko');
-    if(vent>45&&dd>7) add('Vent > 45 km/h : inclinaison de la surface limitée à 7°.','ko');
-    if(dd>2) add('Dévers > 2° : la largeur mini de stabilisation augmente (4 cm/degré) — vérifier la place pour la grande stab.');
-  }
-  if(vent>=80) add(`Vent ${vent} km/h ≥ 80 km/h : fonctionnement interdit.`,'ko');
-  else if(vent>45) add(`Vent ${vent} km/h : restreint — stabilisation largeur maxi, haubans, longueur réduite à ${(fv*100).toFixed(0)} %.`,'warn');
-  if(mis==='lance'){
-    add(`Lance : angle ≤ ${P.lAng}°, développé ≤ ${P.lLen} m, pas de travail en face arrière, ne pas déplacer le parc lance ouverte.`);
-    if(!isNaN(D)&&D<1.5*hc) add(`Effondrement : distance de sécurité 1,5 × hauteur ≈ ${(1.5*hc).toFixed(0)} m (engin à ${D.toFixed(0)} m).`,'warn');
-  }
-  if(mis==='bran') add('Brancard : dispositif ≈ 30 kg ; la charge résiduelle affichée à l\'écran prime. Privilégier pose devant cabine et face avant de la plateforme.','warn');
-
-  V.className=level;
-  const sub=best?`${best.f.nom}${best.m!=null?' — marge '+best.m.toFixed(1)+' m':''}`:isNaN(D)?'Placez l\'échelle et la cible':'';
-  V.innerHTML=(level==='ok'?'✅ DRESSAGE POSSIBLE':level==='warn'?'⚠️ POSSIBLE — EN LIMITE':'⛔ DRESSAGE IMPOSSIBLE')+(sub?`<small>${sub}</small>`:'');
-  if(isNaN(D)){V.className='';V.innerHTML='Zones de stationnement calculées<small>Placez l\'échelle et la cible pour le verdict</small>'}
-  reasons.forEach(([tx,l])=>{const li=document.createElement('li');li.textContent=tx;if(l)li.className='t'+l;U.appendChild(li)});
-  drawSide(res,D);
+// ===== Carte =====
+let map,tgt,eng,rings=[],line,tapMode='tgt';
+try{
+  map=L.map('map').setView([45.52,4.87],16);
+  const ign=L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/jpeg',{maxNativeZoom:19,maxZoom:21,attribution:'© IGN'}).addTo(map);
+  const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxNativeZoom:19,maxZoom:21,attribution:'© OpenStreetMap'});
+  L.control.layers({'Photo IGN':ign,'Plan':osm}).addTo(map);
+  map.on('click',e=>tapMode==='tgt'?setTgt(e.latlng):setEng(e.latlng));
+}catch(e){$('map').innerHTML='<p class="note" style="padding:12px">Carte indisponible (hors ligne ?). La saisie manuelle de la distance reste possible.</p>';map=null}
+const dot=c=>L.divIcon({className:'',html:`<div style="width:18px;height:18px;border-radius:50%;background:${c};border:3px solid #fff;box-shadow:0 0 4px #000"></div>`,iconSize:[18,18],iconAnchor:[9,9]});
+function setTgt(ll){if(tgt)tgt.setLatLng(ll);else{tgt=L.marker(ll,{icon:dot('#e53935'),draggable:true}).addTo(map);tgt.on('drag',mUpd);tgt.on('dragend',()=>tgtGeo(tgt.getLatLng()))}mUpd();tgtGeo(ll)}
+function tgtGeo(ll){geoBuilding(ll);geoLines(ll)}
+function engGeo(ll){geoSlope(ll);if(GEO.linesKey)linesCheck();else geoLines(ll)}
+function setEng(ll){if(eng)eng.setLatLng(ll);else{eng=L.marker(ll,{icon:dot('#1e88e5'),draggable:true}).addTo(map);eng.on('drag',mUpd);eng.on('dragend',()=>engGeo(eng.getLatLng()))}mUpd();engGeo(ll)}
+function mUpd(){
+  if(!map)return;if(line){map.removeLayer(line);line=null}
+  if(tgt&&eng){const d=map.distance(tgt.getLatLng(),eng.getLatLng());
+    line=L.polyline([tgt.getLatLng(),eng.getLatLng()],{color:'#fff',dashArray:'6 6'}).addTo(map);
+    $('mdist').textContent=`Distance : ${f(d)} m`;S.d=Math.round(d*10)/10;$('d').value=S.d;update()}
+  else{$('mdist').textContent=tgt?'Placer l\'engin (📍 ou toucher)':'Toucher la carte pour placer la cible (aplomb façade)';drawRings()}
 }
-
-function drawSide(res,D){
-  const svg=$('side');
-  if(!res){svg.innerHTML='';return}
-  const W=400,rowH=28,top=14,n=res.length,Ht=top+n*rowH+26;svg.setAttribute('viewBox',`0 0 ${W} ${Ht}`);
-  const maxX=Math.max(26,(isNaN(D)?0:D)+2),x0=118,sx=x=>x0+x*(W-x0-10)/maxX;
-  let s='';
-  for(let x=5;x<=maxX;x+=5) s+=`<line x1="${sx(x)}" x2="${sx(x)}" y1="${top-4}" y2="${Ht-20}" stroke="currentColor" stroke-opacity=".1"/><text x="${sx(x)}" y="${Ht-6}" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">${x}</text>`;
-  res.forEach((r,i)=>{const y=top+i*rowH;
-    s+=`<text x="4" y="${y+15}" font-size="11" fill="currentColor">${r.f.nom}</text>`;
-    if(!r.pl.ko&&r.dmin!=null){const a=sx(r.dmin),b=r.dmax==null?sx(r.dmin+1):sx(r.dmax);
-      const c=r.st==='ok'?'#1a7f37':r.st==='warn'?'#d08a00':r.st==='ko'?'#8a929b':'#c8102e';
-      s+=`<rect x="${a}" y="${y+4}" width="${Math.max(3,b-a)}" height="16" rx="4" fill="${c}" fill-opacity=".75"/>`}
-    else s+=`<text x="${x0+4}" y="${y+15}" font-size="11" fill="currentColor" opacity=".6">impossible</text>`;
-  });
-  if(!isNaN(D)) s+=`<line x1="${sx(D)}" x2="${sx(D)}" y1="${top-6}" y2="${Ht-20}" stroke="#c8102e" stroke-width="2.5"/><text x="${sx(D)}" y="${top-6}" font-size="10" text-anchor="middle" fill="#c8102e">${D.toFixed(1)} m</text>`;
-  s+=`<text x="4" y="${Ht-6}" font-size="10" fill="currentColor" opacity=".7">m / axe tourelle</text>`;
-  svg.innerHTML=s;svg.style.color=getComputedStyle(document.body).color;
+function drawRings(){
+  if(!map)return;rings.forEach(r=>map.removeLayer(r));rings=[];
+  const r=S.sel&&results[S.sel];if(!tgt||!r||r.ko)return;const c=tgt.getLatLng();
+  if(r.mxAppui)rings.push(L.circle(c,{radius:r.mxAppui,color:'#e0a21b',weight:2,dashArray:'5 5',fillOpacity:0}).addTo(map));
+  if(r.mx!=null)rings.push(L.circle(c,{radius:r.mx,color:'#2e9e5b',weight:2,fillOpacity:.12}).addTo(map));
+  rings.push(L.circle(c,{radius:r.mn,color:'#e53935',weight:2,fillColor:'#e53935',fillOpacity:.25}).addTo(map));
 }
+$('bProp').onclick=proposer;
+$('bTgt').onclick=()=>{tapMode='tgt';$('bTgt').classList.add('on');$('bEng').classList.remove('on')};
+$('bEng').onclick=()=>{tapMode='eng';$('bEng').classList.add('on');$('bTgt').classList.remove('on')};
+$('bGps').onclick=()=>{
+  if(!navigator.geolocation||!map){$('mdist').textContent='Géolocalisation indisponible';return}
+  $('mdist').textContent='Localisation…';
+  navigator.geolocation.getCurrentPosition(p=>{const ll=L.latLng(p.coords.latitude,p.coords.longitude);setEng(ll);map.setView(ll,19);
+    if(!tgt)$('mdist').textContent=`Engin placé (±${Math.round(p.coords.accuracy)} m) – toucher la cible`},
+   ()=>$('mdist').textContent='Position refusée ou indisponible',{enableHighAccuracy:true,timeout:15000});
+};
 
-$('btnProp').onclick=proposer;
-renderParams();renderDiag();renderObs();autoHeight();showTerrain();compute();
+
+// ===== Visée (clinomètre du téléphone) =====
+const EYE=1.5;let vz={};
+function vzAngle(){return vz.buf&&vz.buf.length?vz.buf.reduce((a,b)=>a+b,0)/vz.buf.length:null}
+function onOri(e){if(e.beta==null)return;vz.buf.push(e.beta-90);if(vz.buf.length>12)vz.buf.shift();
+  const a=vzAngle();$('vzAng').textContent=`Angle : ${a>=0?'+':''}${a.toFixed(1)}°`}
+async function openVisee(){
+  vz={buf:[],foot:null,top:null,stream:null,dAuto:false,h:null};
+  $('vzD').value='';$('vzRes').textContent='';$('vzOk').disabled=true;
+  $('vzFoot').textContent='1 · Pied du mur';$('vzTop').textContent='2 · Point à atteindre';
+  $('vzMsg').textContent='Téléphone tenu droit, à hauteur des yeux. 1) Visez le pied du mur. 2) Visez la fenêtre ou la gouttière à atteindre.';
+  $('vz').style.display='block';
+  try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')throw new Error('autorisation refusée')}
+    window.addEventListener('deviceorientation',onOri)}
+  catch(e){$('vzMsg').textContent='Capteur d\'inclinaison indisponible ('+e.message+'). Dans Safari, autorisez « Mouvement et orientation ».'}
+  try{vz.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('vzVid').srcObject=vz.stream}
+  catch(e){$('vzMsg').textContent+=' (Caméra indisponible : visez le long du bord du téléphone.)'}
+}
+function closeVisee(){window.removeEventListener('deviceorientation',onOri);if(vz.stream)vz.stream.getTracks().forEach(t=>t.stop());$('vz').style.display='none'}
+function vzCalc(){
+  const d=parseFloat(($('vzD').value||'').replace(',','.'));if(isNaN(d)||d<=0||vz.top==null)return null;
+  const t=x=>Math.tan(x*Math.PI/180);
+  return vz.foot!=null?d*(t(vz.top)-t(vz.foot)):EYE+d*t(vz.top);
+}
+function vzUpd(msg){const h=vzCalc();if(msg)$('vzMsg').textContent=msg;
+  if(h==null){if(vz.top!=null&&!$('vzD').value)$('vzMsg').textContent='Indiquez votre distance au mur, ou visez d\'abord le pied du mur.';return}
+  vz.h=h;$('vzRes').textContent=`Hauteur ≈ ${f(h)} m`;$('vzOk').disabled=false}
+$('bVisee').onclick=openVisee;$('vzClose').onclick=closeVisee;
+$('vzFoot').onclick=()=>{const a=vzAngle();if(a==null){$('vzMsg').textContent='Pas de mesure d\'angle : bougez légèrement le téléphone.';return}
+  vz.foot=a;$('vzFoot').textContent=`1 · Pied ${a.toFixed(1)}° ✓`;let m='';
+  if(a<-1&&(!$('vzD').value||vz.dAuto)){const d=EYE/Math.tan(-a*Math.PI/180);vz.dAuto=true;$('vzD').value=d.toFixed(1);
+    m=`Distance estimée : ${f(d)} m${d>15?' (au-delà de 15 m, peu précis : mesurez-la)':''}. Visez maintenant le point à atteindre.`}
+  else if(a>=-1&&!$('vzD').value)m='Pied trop proche de l\'horizontale : saisissez votre distance au mur.';
+  vzUpd(m)};
+$('vzTop').onclick=()=>{const a=vzAngle();if(a==null){$('vzMsg').textContent='Pas de mesure d\'angle : bougez légèrement le téléphone.';return}
+  vz.top=a;$('vzTop').textContent=`2 · Haut ${a.toFixed(1)}° ✓`;vzUpd('Hauteur calculée. Touchez « Utiliser », ou visez à nouveau pour corriger.')};
+$('vzD').oninput=()=>{vz.dAuto=false;vzUpd()};
+$('vzOk').onclick=()=>{S.h=Math.round(vz.h*10)/10;$('h').value=S.h;closeVisee();update()};
+
+function setView(v){S.view=v;$('pAbq').style.display=v==='syn'?'none':'block';$('pSyn').style.display=v==='syn'?'block':'none';
+  $('vAbq').classList.toggle('on',v!=='syn');$('vSyn').classList.toggle('on',v==='syn');save()}
+$('vAbq').onclick=()=>setView('abq');$('vSyn').onclick=()=>setView('syn');
+if(S.h)$('h').value=S.h;if(S.d!=null)$('d').value=S.d;
+update();mUpd();setView(S.view||'abq');
 </script>
 </body>
 </html>
