@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EPA">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<title>Metz L32 – Codes erreur CAN</title>
+<meta name="claude:search" content="Aide-mémoire interactif des codes d'erreur E du système CAN d'une échelle pivotante Metz L32, traduits en français. Recherche par code ou mot-clé, filtres par thème et par gravité, cartes avec message, réaction du système et conduite à tenir. Style fiche pompier rouge.">
+<style>
+:root{--rouge:#c8102e;--rouge-f:#9b0c23;--bleu:#1f3a93;--orange:#f08a00;--vert:#1e8e3e;--gris:#f3f4f6;--bord:#d9dce1;--txt:#1d1d1f;--doux:#5f6368}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--txt);background:#eceef1;line-height:1.45}
+header{background:linear-gradient(135deg,var(--rouge),var(--rouge-f));color:#fff;padding:16px 18px 12px;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+header h1{margin:0;font-size:1.2rem}
+header p{margin:2px 0 10px;font-size:.82rem;opacity:.9}
+#q{width:100%;font-size:16px;padding:11px 14px;border-radius:10px;border:none;outline:none}
+#q:focus{box-shadow:0 0 0 3px rgba(255,255,255,.6)}
+.bar{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--bord)}
+.bar button{flex:0 0 auto;border:1px solid var(--bord);background:var(--gris);border-radius:20px;padding:7px 13px;font-size:.85rem;cursor:pointer;color:var(--txt);min-height:36px}
+.bar button.on{background:var(--rouge);color:#fff;border-color:var(--rouge)}
+.bar.g button.on{background:#333;border-color:#333}
+main{max-width:980px;margin:0 auto;padding:14px 12px 60px}
+.avert{background:#fff4e5;border-left:6px solid var(--orange);border-radius:8px;padding:10px 12px;font-size:.88rem;margin-bottom:12px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--doux);margin:0 0 10px}
+.leg span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+#n{font-size:.85rem;color:var(--doux);margin:4px 2px 10px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:10px}
+.c{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:12px 14px;border-left:6px solid var(--bord)}
+.c.g1{border-left-color:#7a0a1c}.c.g2{border-left-color:var(--rouge)}.c.g3{border-left-color:var(--orange)}.c.g4{border-left-color:var(--bleu)}
+.top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.code{font-weight:800;font-size:1.25rem;font-family:ui-monospace,Consolas,monospace;color:var(--rouge-f)}
+.cat{font-size:.72rem;background:var(--gris);border:1px solid var(--bord);border-radius:10px;padding:1px 8px;color:var(--doux)}
+.msg{font-weight:600;margin:4px 0 2px}
+.de{font-size:.78rem;color:var(--doux);font-style:italic}
+.rea{font-size:.85rem;margin-top:6px;padding:5px 8px;border-radius:6px;background:#fdecee;color:#7a0a1c;font-weight:600}
+.rea.ok{background:#eef7f0;color:#0f5a25}
+.rem{font-size:.9rem;margin-top:6px}
+.rem b{color:var(--bleu)}
+.vide{text-align:center;color:var(--doux);padding:30px}
+.pied{font-size:.76rem;color:var(--doux);text-align:center;margin-top:22px}
+mark{background:#fff2a8;padding:0}
+@media print{header,.bar{display:none}body{background:#fff}.c{box-shadow:none;border:1px solid #ccc;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+ <a href="index.html" style="float:right;color:#fff;text-decoration:none;font-size:.9rem;font-weight:600;border:1px solid rgba(255,255,255,.6);border-radius:8px;padding:5px 10px;margin-left:8px">⌂ Accueil</a>
+ <h1>Metz L32 : codes erreur CAN</h1>
+ <p>Messages E de l'écran · traduits de la notice constructeur L32 (09/2013), chap. 9.1</p>
+ <input id="q" type="search" placeholder="Rechercher un code (ex. E045) ou un mot (pédale, trappe, vérin…)" autocomplete="off">
+</header>
+<div class="bar" id="cats"></div>
+<div class="bar g" id="gravs"></div>
+<main>
+ <div class="avert"><b>⚠ À vérifier sur votre véhicule.</b> Liste issue d'une notice Metz L32 de 2013 (version allemande). Les codes peuvent varier selon la version du logiciel CAN : en cas de doute, le manuel CAN Safety du véhicule ou Rosenbauer fait foi.</div>
+ <div class="leg">
+  <span><i class="dot" style="background:#7a0a1c"></i>Hors service / arrêt moteur</span>
+  <span><i class="dot" style="background:var(--rouge)"></i>Remise en route en secours / contrôle constructeur</span>
+  <span><i class="dot" style="background:var(--orange)"></i>Fonction limitée, sauvetage possible</span>
+  <span><i class="dot" style="background:var(--bleu)"></i>Information / action simple</span>
+ </div>
+ <div id="n"></div>
+ <div class="list" id="list"></div>
+ <div class="pied">Source : Betriebsanleitung Metz L32, édition 09/2013, chap. 9 « Fehlerbehebung » (p. 184-199). Traduction et regroupement pour la formation, non officiels.<br>« Arrêt moteur » : interrupteur d'arrêt moteur du poste (réinitialise le système CAN).</div>
+</main>
+<script>
+{
+// [code, catégorie, gravité 1-4, message FR, message DE, réaction système ou '', conduite à tenir]
+const R='Appuyer sur l\'interrupteur arrêt moteur (même moteur arrêté) puis redémarrer. Si échec : position de route en mode secours, contrôle constructeur.';
+const D=[
+['E001','Stabilisation & énergie',1,'Capteur de moment de charge avant défectueux','Lastmomentgeber defekt (vorne)','','Arrêter l\'intervention, mettre le véhicule hors service, contrôle constructeur.'],
+['E002','Stabilisation & énergie',1,'Capteur de moment de charge arrière défectueux','Lastmomentgeber defekt (hinten)','','Arrêter l\'intervention, mettre le véhicule hors service, contrôle constructeur.'],
+['E003','Arrêts d\'urgence & trappes',4,'Arrêt d\'urgence actif dans la nacelle','Notaus im Korb aktiv','','Supprimer la cause de l\'arrêt d\'urgence puis le déverrouiller.'],
+['E004','Arrêts d\'urgence & trappes',4,'Arrêt d\'urgence actif au poste principal','Notaus am Hauptbedienstand aktiv','','Supprimer la cause de l\'arrêt d\'urgence puis le déverrouiller.'],
+['E005','Arrêts d\'urgence & trappes',4,'Trappe de secours du poste principal ouverte','Notbetriebsklappe geöffnet','','Refermer la trappe si aucune manœuvre de secours n\'est nécessaire.'],
+['E006','Limites de travail',2,'Nacelle inclinée de 10°','Korbschräglage 10°','','Remettre la nacelle à niveau en mode secours. Vérifier une erreur de manipulation, sinon contrôle constructeur.'],
+['E007','Limites de travail',2,'Nacelle inclinée de 15°','Korbschräglage 15°','','Remettre la nacelle à niveau en mode secours. Vérifier une erreur de manipulation, sinon contrôle constructeur.'],
+['E008','Arrêts d\'urgence & trappes',4,'Trappe de secours de la nacelle ouverte','Korbnotbetriebsklappe geöffnet','','Refermer la trappe si aucune manœuvre de secours n\'est nécessaire.'],
+['E009','Stabilisation & énergie',4,'Bilan électrique dans la zone critique','Elektrische Energiebilanz im kritischen Bereich','','Démarrer le moteur s\'il est arrêté, couper les consommateurs inutiles.'],
+['E010','Stabilisation & énergie',2,'Parc d\'échelles pas en position de base','Leitersatz nicht in Grundstellung','','Reposer le parc avec la dépose automatique. Si échec : rentrer la stabilisation en mode secours, contrôle constructeur.'],
+['E011','Limites de travail',4,'Dévers maximal du parc d\'échelles dépassé','Maximale Querneigung des Leitersatzes überschritten','','Pivoter dans le sens autorisé ; au besoin rentrer complètement pour franchir la zone limitée.'],
+['E012','Limites de travail',4,'Angle de dressement maximal atteint','Maximaler Aufrichtewinkel des Leitersatzes erreicht','','Plus de dressement possible.'],
+['E013','Limites de travail',4,'Poste de commande nacelle pas en position de base','Korbbedienstand nicht in Grundstellung','','Replier le poste de commande nacelle et le verrouiller correctement.'],
+['E014','Arrêts d\'urgence & trappes',4,'Trappes du podium (secours stabilisation) ouvertes','Podiumsklappen für Notbetrieb Abstützung geöffnet','','Refermer la trappe si aucune manœuvre de secours n\'est nécessaire.'],
+['E015','Stabilisation & énergie',2,'Mesure d\'effort d\'appui avant gauche défectueuse','Stützkraftmessung vorne links defekt','','Recommencer la stabilisation. Si échec : contrôle constructeur.'],
+['E016','Stabilisation & énergie',2,'Mesure d\'effort d\'appui arrière gauche défectueuse','Stützkraftmessung hinten links defekt','','Recommencer la stabilisation. Si échec : contrôle constructeur.'],
+['E017','Stabilisation & énergie',2,'Mesure d\'effort d\'appui avant droit défectueuse','Stützkraftmessung vorne rechts defekt','','Recommencer la stabilisation. Si échec : contrôle constructeur.'],
+['E018','Stabilisation & énergie',2,'Mesure d\'effort d\'appui arrière droit défectueuse','Stützkraftmessung hinten rechts defekt','','Recommencer la stabilisation. Si échec : contrôle constructeur.'],
+['E023','Stabilisation & énergie',2,'Détection largeur de stabilisation avant gauche défectueuse','Abstützbreitenerfassung vorne links defekt','','Recommencer la stabilisation. Si échec : contrôle constructeur.'],
+['E024','Stabilisation & énergie',2,'Détection largeur de stabilisation arrière gauche défectueuse','Abstützbreitenerfassung hinten links defekt','','Recommencer la stabilisation. Si échec : contrôle constructeur.'],
+['E025','Stabilisation & énergie',2,'Détection largeur de stabilisation avant droit défectueuse','Abstützbreitenerfassung vorne rechts defekt','','Recommencer la stabilisation. Si échec : contrôle constructeur.'],
+['E026','Stabilisation & énergie',2,'Détection largeur de stabilisation arrière droit défectueuse','Abstützbreitenerfassung hinten rechts defekt','','Recommencer la stabilisation. Si échec : contrôle constructeur.'],
+['E030','Capteurs de position',2,'Capteur de longueur du parc défectueux','Leiterlängengeber defekt','','Rentrer et reposer correctement le parc. Interrupteur arrêt moteur pour réinitialiser. Si échec : contrôle constructeur.'],
+['E031','Capteurs de position',2,'Capteur d\'angle de dressement défectueux','Aufrichtewinkelgeber defekt','','Rentrer et reposer correctement le parc. Interrupteur arrêt moteur pour réinitialiser. Si échec : contrôle constructeur.'],
+['E032','Capteurs de position',2,'Capteur d\'angle de rotation défectueux','Drehwinkelgeber defekt','','Tout rentrer et reposer correctement. Interrupteur arrêt moteur. Si échec : contrôle constructeur.'],
+['E036','Capteurs de position',2,'Capteur du distributeur « rotation » défectueux','Wegaufnehmer für Ventil Drehen defekt','','Interrupteur arrêt moteur. Si échec : rentrer et reposer en mode secours, position de route, contrôle constructeur.'],
+['E037','Capteurs de position',2,'Capteur du distributeur « dresser / abaisser » défectueux','Wegaufnehmer für Ventil Aufrichten/Neigen defekt','','Interrupteur arrêt moteur. Si échec : rentrer et reposer en mode secours, position de route, contrôle constructeur.'],
+['E038','Capteurs de position',2,'Capteur du distributeur « déployer / reployer » défectueux','Wegaufnehmer für Ventil Aus-/Einfahren defekt','','Interrupteur arrêt moteur. Si échec : rentrer et reposer en mode secours, position de route, contrôle constructeur.'],
+['E039','Capteurs de position',2,'Capteur du distributeur « correction de dévers » défectueux','Wegaufnehmer für Ventil Terrainausgleich defekt','','Interrupteur arrêt moteur. Si échec : rentrer et reposer en mode secours, position de route, contrôle constructeur.'],
+['E045','Mouvements non commandés',1,'Rotation sans commande !','Drehbewegung erfolgt ohne Ansteuerung','Arrêt automatique du moteur',R],
+['E046','Mouvements non commandés',1,'Dressement / abaissement sans commande !','Aufrichte-/Neigebewegung erfolgt ohne Ansteuerung','Arrêt automatique du moteur',R],
+['E047','Mouvements non commandés',1,'Déploiement / reploiement sans commande !','Aus-/Einfahrbewegung erfolgt ohne Ansteuerung','Arrêt automatique du moteur',R],
+['E048','Mouvements non commandés',1,'Correction de dévers sans commande !','Terrainbewegung erfolgt ohne Ansteuerung','Arrêt automatique du moteur',R],
+['E049','Mouvements non commandés',1,'Rotation non conforme à la commande !','Drehbewegung stimmt nicht mit Ansteuerung überein','Arrêt automatique du moteur',R],
+['E050','Mouvements non commandés',1,'Dressement / abaissement non conforme à la commande !','Aufrichte-/Neigebewegung stimmt nicht mit Ansteuerung überein','Arrêt automatique du moteur',R],
+['E051','Mouvements non commandés',1,'Déploiement / reploiement non conforme à la commande !','Aus-/Einfahrbewegung stimmt nicht mit Ansteuerung überein','Arrêt automatique du moteur',R],
+['E052','Mouvements non commandés',1,'Correction de dévers non conforme à la commande !','Terrainbewegung stimmt nicht mit Ansteuerung überein','Arrêt automatique du moteur',R],
+['E053','Arrêts d\'urgence & trappes',4,'Arrêt d\'urgence actif sur un pupitre de stabilisation','Notaus an einem der Abstützbedienpulte aktiv','','Supprimer la cause puis déverrouiller l\'arrêt d\'urgence.'],
+['E054','Arrêts d\'urgence & trappes',3,'Arrêt d\'urgence actif sur un pupitre de stabilisation','Notaus an einem der Abstützbedienpulte aktiv','Sauvetage encore possible','Même intitulé que E053 dans la notice : à vérifier sur votre véhicule.'],
+['E065','Nacelle & accessoires',4,'Protections ou portes de la nacelle non fermées','Korbumwehrung oder Türen nicht geschlossen','','Fermer correctement toutes les portes et accès de la nacelle.'],
+['E068','Capteurs de position',2,'Capteur du distributeur bras de nacelle (dresser / abaisser) défectueux','Wegaufnehmer für Ventil Korbarm Aufrichten/Neigen defekt','',R],
+['E069','Capteurs de position',3,'Capteur d\'angle du bras de nacelle défectueux','Korbarmwinkelgeber defekt','Tous les mouvements ralentis','Reposer complètement le parc. Si échec : contrôle constructeur.'],
+['E072','Limites de travail',4,'Inclinaison maximale du bras de nacelle atteinte','Maximale Korbarmneigung erreicht','','Dresser l\'échelle ou le bras télescopique, ou déployer le bras de nacelle.'],
+['E074','Nacelle & accessoires',4,'Lance-canon pas en position de base : risque de collision','Monitor nicht in Grundstellung. Kollisionsgefahr','','Ramener le lance-canon en position de base.'],
+['E076','Nacelle & accessoires',4,'Raccord hydraulique non fermé','Hydraulikkupplung nicht geschlossen','','Vérifier les raccords et flexibles hydrauliques vers la nacelle.'],
+['E077','Nacelle & accessoires',4,'Verrouillage de la nacelle non verrouillé','Korbverriegelung nicht verriegelt','','Vérifier les axes de verrouillage de la nacelle.'],
+['E079','Nacelle & accessoires',4,'Volets de nacelle bloqués : équipements fixés sur la nacelle','Korbklappen gesperrt! Anbauteile am Korb gesteckt','','Retirer les équipements fixés sur la nacelle.'],
+['E080','Stabilisation & énergie',4,'Niveau carburant du groupe électrogène critique','Tankinhalt des Generators im kritischen Bereich','','Faire le plein du groupe électrogène.'],
+['E082','Capteurs de position',2,'Capteur de dévers de la tourelle défectueux','Querneigungsgeber Drehgestell defekt','','Corriger le dévers en mode secours. Interrupteur arrêt moteur, redémarrer. Si échec : contrôle constructeur.'],
+['E083','Mouvements non commandés',1,'Vanne d\'inversion de pression mal positionnée (châssis)','Druckumbauventil in Fehlstellung für Druckumbau Unterwagen','Arrêt automatique du moteur','Redémarrer. Ouvrir la trappe de secours du podium, actionner plusieurs fois le levier d\'inversion de pression à l\'arrière. Si échec : position de route en mode secours, contrôle constructeur.'],
+['E084','Mouvements non commandés',1,'Vanne d\'inversion de pression mal positionnée (tourelle)','Druckumbauventil in Fehlstellung für Druckumbau Oberwagen','Arrêt automatique du moteur','Redémarrer. Ouvrir la trappe de secours du podium, actionner plusieurs fois le levier d\'inversion de pression à l\'arrière. Si échec : position de route en mode secours, contrôle constructeur.'],
+['E085','Commandes défaillantes',2,'Défaut de surveillance du relais K266','Fehler Überwachung Relais K266','Mise à niveau automatique nacelle bloquée','Position de route en mode secours, contrôle constructeur.'],
+['E086','Commandes défaillantes',3,'Défaut de surveillance du relais K267','Fehler Überwachung Relais K267','Tous les mouvements ralentis','Le sauvetage peut être terminé. Contrôle constructeur.'],
+['E087','Commandes défaillantes',3,'Pédale du poste principal défectueuse','Fußtaster Hauptbedienstand defekt','Sauvetage encore possible','Terminer le sauvetage, puis faire vérifier les contacts.'],
+['E088','Commandes défaillantes',3,'Pédale du poste nacelle défectueuse','Fußtaster Korbbedienstand defekt','Sauvetage encore possible','Terminer le sauvetage ; depuis le poste principal, prendre la main sur la nacelle. Faire vérifier les contacts.'],
+['E089','Commandes défaillantes',3,'Bouton d\'annulation du blocage défectueux (poste principal)','Taster Blockierungsunterbrechung Hauptbedienstand defekt','Protection anticollision levée','Sauvetage encore possible : terminer l\'intervention, faire vérifier le bouton.'],
+['E090','Commandes défaillantes',3,'Bouton d\'annulation du blocage défectueux (poste nacelle)','Taster Blockierungsunterbrechung Korbbedienstand defekt','Protection anticollision levée','Sauvetage encore possible : terminer l\'intervention, faire vérifier le bouton.'],
+['E091','Mouvements non commandés',1,'Mouvement du bras de nacelle sans commande !','Korbarmbewegung erfolgt ohne Ansteuerung','Arrêt automatique du moteur',R],
+['E092','Mouvements non commandés',1,'Mouvement du bras de nacelle non conforme à la commande !','Korbarmbewegung stimmt nicht mit Ansteuerung überein','Arrêt automatique du moteur',R],
+['E106','Capteurs de position',3,'Capteur d\'angle de la nacelle défectueux','Korbwinkelgeber defekt','Tous les mouvements ralentis','Reposer correctement, interrupteur arrêt moteur. Si échec : position de route en mode secours, contrôle constructeur.'],
+['E110','Monte-charge',4,'Fonctionnement échelle limité par la position du monte-charge','Leiterbetrieb aufgrund der Liftposition eingeschränkt','','Mettre le monte-charge en position de route.'],
+['E111','Monte-charge',4,'Fonctionnement échelle limité par la position des rails du monte-charge','Leiterbetrieb aufgrund der Liftschienenposition eingeschränkt','','Mettre les rails du monte-charge en position de route.'],
+['E112','Monte-charge',1,'Mouvement du monte-charge sans commande !','Liftbewegung erfolgt ohne Ansteuerung','Arrêt automatique du moteur',R],
+['E113','Monte-charge',3,'Calcul de position du monte-charge erroné','Positionsberechnung des Liftes fehlerhaft','Mouvements du monte-charge ralentis','Amener le monte-charge en butée, puis l\'éteindre et le rallumer.'],
+['E114','Stabilisation & énergie',4,'Prise de mouvement non engagée','Schalter für Nebenantrieb nicht eingelegt','','Engager la prise de mouvement.'],
+['E116','Monte-charge',4,'Dressement à 5° et monte-charge pas en position de route','Aufrichtewinkel bei 5° und Lift nicht in Fahrstellung','','Mettre le monte-charge en position de route.'],
+['E117','Capteurs de position',2,'Capteur d\'angle de correction de dévers défectueux','Terrainwinkelgeber defekt','Correction de dévers uniquement en mode secours','Contrôle constructeur.'],
+['E117','Monte-charge',4,'Câble du monte-charge tendu','Vorsicht! Liftseil ist gespannt','','Appuyer sur le bouton de déverrouillage ; le monte-charge peut ensuite être replié. (Code en double dans la notice : à vérifier.)'],
+['E119','Monte-charge',4,'Courant moteur des rails du monte-charge trop élevé','Stromaufnahme des Motors für die Liftschienen zu hoch','','Dégager les obstacles des rails ou nettoyer leurs guides.'],
+['E120','Monte-charge',4,'Rails du monte-charge pas en position de base','Liftschienen nicht in Grundstellung','','Mettre les rails du monte-charge en position de route.'],
+['E121','Limites de travail',3,'Température trop élevée dans la nacelle','Korbtemperatur zu hoch','','Interrompre ou arrêter l\'intervention pour laisser refroidir l\'huile hydraulique.'],
+['E122','Arrêts d\'urgence & trappes',2,'Bouton d\'arrêt d\'urgence du châssis défectueux','Notaustaster Unterwagen defekt','','Contrôle constructeur.'],
+['E123','Arrêts d\'urgence & trappes',2,'Bouton d\'arrêt d\'urgence du poste principal défectueux','Notaustaster Hauptbedienstand defekt','','Contrôle constructeur.'],
+['E124','Arrêts d\'urgence & trappes',2,'Bouton d\'arrêt d\'urgence de la nacelle défectueux','Notaustaster Korbbedienstand defekt','','Contrôle constructeur.']
+];
+const G={1:'Hors service / arrêt moteur',2:'Secours / contrôle constructeur',3:'Sauvetage possible',4:'Information'};
+const cats=['Tous',...new Set(D.map(d=>d[1]))];
+let fc='Tous',fg=0;
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const hl=(t,q)=>{const e=esc(t);if(!q)return e;const i=norm(t).indexOf(q);if(i<0)return e;return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))};
+const cb=document.getElementById('cats'),gb=document.getElementById('gravs'),qi=document.getElementById('q');
+cb.innerHTML=cats.map(c=>'<button data-c="'+esc(c)+'">'+esc(c)+'</button>').join('');
+gb.innerHTML='<button data-g="0">Toutes gravités</button>'+[1,2,3,4].map(g=>'<button data-g="'+g+'">'+G[g]+'</button>').join('');
+cb.onclick=e=>{const b=e.target.closest('button');if(!b)return;fc=b.dataset.c;draw()};
+gb.onclick=e=>{const b=e.target.closest('button');if(!b)return;fg=+b.dataset.g;draw()};
+qi.oninput=draw;
+function draw(){
+ let q=norm(qi.value.trim());
+ if(/^\d{1,3}$/.test(q))q='e'+q.padStart(3,'0');
+ [...cb.children].forEach(b=>b.classList.toggle('on',b.dataset.c===fc));
+ [...gb.children].forEach(b=>b.classList.toggle('on',+b.dataset.g===fg));
+ const r=D.filter(d=>(fc==='Tous'||d[1]===fc)&&(!fg||d[2]===fg)&&(!q||norm(d.join(' ')).includes(q)));
+ document.getElementById('n').textContent=r.length+' code'+(r.length>1?'s':'')+' affiché'+(r.length>1?'s':'');
+ document.getElementById('list').innerHTML=r.length?r.map(d=>'<div class="c g'+d[2]+'"><div class="top"><span class="code">'+hl(d[0],q)+'</span><span class="cat">'+esc(d[1])+'</span></div><div class="msg">'+hl(d[3],q)+'</div><div class="de">'+hl(d[4],q)+'</div>'+(d[5]?'<div class="rea'+(d[2]===3?' ok':'')+'">'+esc(d[5])+'</div>':'')+'<div class="rem"><b>Conduite à tenir :</b> '+hl(d[6],q)+'</div></div>').join(''):'<div class="vide">Aucun code ne correspond.</div>';
+}
+draw();
+}
+</script>
+</body>
+</html>
