@@ -69,6 +69,11 @@ select{width:100%;font-size:15px;padding:10px;border-radius:10px;background:#0b0
 .seg button+button{border-left:1px solid var(--line)}
 .seg button.on.g{background:var(--ok)}.seg button.on.w{background:var(--warn);color:#111}.seg button.on.r{background:var(--ko)}
 .bld{background:#0b0e13;border:1px solid #ffd36b66;border-radius:10px;padding:10px;margin-top:10px;font-size:14px}
+.sug{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid var(--line);background:#0b0e13;color:var(--txt);font-size:15px}
+.sug small{display:block;color:var(--mut);font-size:12px}
+.nav{display:flex;gap:6px;margin-top:8px}
+.nav a{flex:1;text-align:center;padding:12px 6px;border-radius:10px;background:#26303a;color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+.nav a.main{background:#1e88e5}
 .verdict{border-radius:14px;padding:16px;text-align:center}
 .verdict .big{font-size:30px;font-weight:800;letter-spacing:.05em}
 .verdict.oui{background:var(--ok)}.verdict.res{background:var(--warn);color:#111}.verdict.non{background:var(--ko)}.verdict.att{background:#3a4552}
@@ -107,6 +112,14 @@ select{width:100%;font-size:15px;padding:10px;border-radius:10px;background:#0b0
   <div id="mini"></div>
 </header>
 <main>
+
+<!-- ADRESSE -->
+<section class="card">
+  <h2><span class="num" style="background:#1e88e5">📍</span>Adresse d'intervention</h2>
+  <div class="row"><input id="adr" type="search" autocomplete="off" placeholder="ex. 12 rue Victor Hugo Vienne" style="width:100%;font-size:17px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0e13;color:var(--txt)"></div>
+  <div id="adrList"></div>
+  <div id="adrSel"></div>
+</section>
 
 <!-- 1 HAUTEUR -->
 <section class="card">
@@ -468,7 +481,7 @@ function verdict(){
 
 $('h').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));S.h=isNaN(v)?null:v;update()});
 $('d').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));S.d=isNaN(v)?null:v;update()});
-$('reset').onclick=()=>{if(!confirmReset())return;S=fresh();$('h').value='';$('d').value='';if(tgt){map.removeLayer(tgt);tgt=null}if(eng){map.removeLayer(eng);eng=null}if(line){map.removeLayer(line);line=null}$('mdist').textContent='—';GEO.slope=null;GEO.bld=null;GEO.lineMsg=[];GEO.lineTxt='';GEO.linesKey=null;GEO.lines=[];if(linesLayer)linesLayer.clearLayers();if(bldLayer){map.removeLayer(bldLayer);bldLayer=null}if(ghost){map.removeLayer(ghost);ghost=null}$('propInfo').textContent='';renderBld();update();window.scrollTo(0,0)};
+$('reset').onclick=()=>{if(!confirmReset())return;S=fresh();$('h').value='';$('d').value='';if(tgt){map.removeLayer(tgt);tgt=null}if(eng){map.removeLayer(eng);eng=null}if(line){map.removeLayer(line);line=null}$('mdist').textContent='—';GEO.slope=null;GEO.bld=null;GEO.lineMsg=[];GEO.lineTxt='';GEO.linesKey=null;GEO.lines=[];if(linesLayer)linesLayer.clearLayers();if(bldLayer){map.removeLayer(bldLayer);bldLayer=null}if(ghost){map.removeLayer(ghost);ghost=null}$('propInfo').textContent='';$('adr').value='';$('adrList').innerHTML='';renderAdr();renderBld();update();window.scrollTo(0,0)};
 let rArm=0;function confirmReset(){const b=$('reset');if(Date.now()-rArm<3000){b.textContent='Nouvelle analyse';return true}rArm=Date.now();b.textContent='Confirmer ?';setTimeout(()=>b.textContent='Nouvelle analyse',3000);return false}
 
 // ===== Données IGN / Enedis (reprises de la version d'octobre) =====
@@ -688,11 +701,46 @@ $('vzTop').onclick=()=>{const a=vzAngle();if(a==null){$('vzMsg').textContent='Pa
 $('vzD').oninput=()=>{vz.dAuto=false;vzUpd()};
 $('vzOk').onclick=()=>{S.h=Math.round(vz.h*10)/10;$('h').value=S.h;closeVisee();update()};
 
+// ===== Adresse + itinéraire (géocodage IGN / Base Adresse Nationale) =====
+let adrT=null,adrPts=[];
+$('adr').addEventListener('input',e=>{clearTimeout(adrT);const q=e.target.value.trim();
+  if(q.length<4){$('adrList').innerHTML='';return}adrT=setTimeout(()=>adrSearch(q),350)});
+$('adr').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(adrT);adrSearch(e.target.value.trim(),true)}});
+async function adrSearch(q,pickFirst){
+  if(!q)return;
+  try{
+    let url=`https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(q)}&limit=6&index=address`;
+    if(map){const c=map.getCenter();url+=`&lat=${c.lat.toFixed(5)}&lon=${c.lng.toFixed(5)}`}
+    const r=await fetch(url),j=await r.json();adrPts=(j.features||[]);
+    if(!adrPts.length){$('adrList').innerHTML='<p class="note">Aucune adresse trouvée.</p>';return}
+    if(pickFirst){adrPick(0);return}
+    $('adrList').innerHTML='<div style="margin-top:6px;border:1px solid var(--line);border-radius:10px;overflow:hidden">'+
+      adrPts.map((ft,i)=>`<button class="sug" data-i="${i}">${ft.properties.name||ft.properties.label}<small>${ft.properties.postcode||''} ${ft.properties.city||''}</small></button>`).join('')+'</div>';
+    $('adrList').querySelectorAll('.sug').forEach(b=>b.onclick=()=>adrPick(+b.dataset.i));
+  }catch(e){$('adrList').innerHTML='<p class="note">Recherche d\'adresse indisponible (réseau ?).</p>'}
+}
+function adrPick(i){
+  const ft=adrPts[i];if(!ft)return;const [lon,lat]=ft.geometry.coordinates,lab=ft.properties.label;
+  $('adrList').innerHTML='';$('adr').value=lab;S.adr={lab,lat,lon};save();
+  if(map){const ll=L.latLng(lat,lon);map.setView(ll,19);setTgt(ll)}
+  renderAdr();
+}
+function renderAdr(){
+  const a=S.adr,el=$('adrSel');if(!a){el.innerHTML='';return}
+  const ll=`${a.lat},${a.lon}`;
+  el.innerHTML=`<p class="note" style="margin:8px 0 0">🎯 Cible placée sur la carte à cette adresse : faites-la glisser sur la façade à atteindre (étape 3).</p>
+  <div class="nav">
+    <a class="main" href="https://maps.apple.com/?daddr=${ll}&dirflg=d">🧭 Plans</a>
+    <a href="https://waze.com/ul?ll=${ll}&navigate=yes">Waze</a>
+    <a href="https://www.google.com/maps/dir/?api=1&destination=${ll}&travelmode=driving">Google Maps</a>
+  </div>`;
+}
+
 function setView(v){S.view=v;$('pAbq').style.display=v==='syn'?'none':'block';$('pSyn').style.display=v==='syn'?'block':'none';
   $('vAbq').classList.toggle('on',v!=='syn');$('vSyn').classList.toggle('on',v==='syn');save()}
 $('vAbq').onclick=()=>setView('abq');$('vSyn').onclick=()=>setView('syn');
 if(S.h)$('h').value=S.h;if(S.d!=null)$('d').value=S.d;
-update();mUpd();setView(S.view||'abq');
+update();mUpd();setView(S.view||'abq');if(S.adr){$('adr').value=S.adr.lab;renderAdr();if(map){const ll=L.latLng(S.adr.lat,S.adr.lon);map.setView(ll,19);setTgt(ll)}}
 </script>
 </body>
 </html>
