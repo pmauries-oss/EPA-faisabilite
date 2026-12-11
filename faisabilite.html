@@ -169,6 +169,17 @@ select{width:100%;font-size:15px;padding:10px;border-radius:10px;background:#0b0
   </div>
   <button class="btn" id="bProp" style="width:100%;margin-top:6px">🧭 Proposer l'emplacement de l'engin</button>
   <div id="map"></div>
+  <div id="rotBox" style="display:none;margin-top:8px">
+    <label class="l" style="margin-top:4px">Orientation de l'engin : <b id="rotV" style="color:var(--txt)"></b></label>
+    <div class="btns">
+      <button class="btn" id="rotM">⟲ 15°</button>
+      <button class="btn" id="rotF">↔ Demi-tour</button>
+      <button class="btn" id="rotP">⟳ 15°</button>
+      <button class="btn" id="rotA">Auto</button>
+    </div>
+    <input id="rotR" type="range" min="0" max="355" step="5" style="width:100%;margin-top:10px;accent-color:#d32f2f">
+    <p class="note" style="margin:2px 0 0">La configuration suit l'orientation : cible devant = face avant, derrière = face arrière, sur le côté = latéral.</p>
+  </div>
   <p class="note" id="propInfo" style="font-size:14px;color:var(--txt)"></p>
   <div class="mdist" id="mdist">—</div>
   <p class="note">Anneau autour de la cible pour la configuration retenue : rouge = trop près, vert = zone de travail, orange = gain en appui. Lignes électriques : violet = HTB, orange = HTA, jaune pointillé = BT. Engin : rectangle rouge, cabine en noir, parc d'échelles en jaune vers la cible, orienté selon la configuration retenue (schéma indicatif). Précision GPS de quelques mètres : confirmer au décamètre.</p>
@@ -483,7 +494,7 @@ function verdict(){
 
 $('h').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));S.h=isNaN(v)?null:v;update()});
 $('d').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));S.d=isNaN(v)?null:v;update()});
-$('reset').onclick=()=>{if(!confirmReset())return;S=fresh();$('h').value='';$('d').value='';if(tgt){map.removeLayer(tgt);tgt=null}if(eng){map.removeLayer(eng);eng=null}if(line){map.removeLayer(line);line=null}$('mdist').textContent='—';GEO.slope=null;GEO.bld=null;GEO.lineMsg=[];GEO.lineTxt='';GEO.linesKey=null;GEO.lines=[];if(linesLayer)linesLayer.clearLayers();if(bldLayer){map.removeLayer(bldLayer);bldLayer=null}if(ghost){map.removeLayer(ghost);ghost=null}$('propInfo').textContent='';$('adr').value='';$('adrList').innerHTML='';renderAdr();renderBld();update();window.scrollTo(0,0)};
+$('reset').onclick=()=>{if(!confirmReset())return;S=fresh();$('h').value='';$('d').value='';if(tgt){map.removeLayer(tgt);tgt=null}if(eng){map.removeLayer(eng);eng=null}if(line){map.removeLayer(line);line=null}$('mdist').textContent='—';GEO.slope=null;GEO.heading=null;GEO.bld=null;GEO.lineMsg=[];GEO.lineTxt='';GEO.linesKey=null;GEO.lines=[];if(linesLayer)linesLayer.clearLayers();if(bldLayer){map.removeLayer(bldLayer);bldLayer=null}if(ghost){map.removeLayer(ghost);ghost=null}$('propInfo').textContent='';$('adr').value='';$('adrList').innerHTML='';renderAdr();renderBld();update();window.scrollTo(0,0)};
 let rArm=0;function confirmReset(){const b=$('reset');if(Date.now()-rArm<3000){b.textContent='Nouvelle analyse';return true}rArm=Date.now();b.textContent='Confirmer ?';setTimeout(()=>b.textContent='Nouvelle analyse',3000);return false}
 
 // ===== Données IGN / Enedis (reprises de la version d'octobre) =====
@@ -638,7 +649,7 @@ const dot=c=>L.divIcon({className:'',html:`<div style="width:18px;height:18px;bo
 function setTgt(ll){if(tgt)tgt.setLatLng(ll);else{tgt=L.marker(ll,{icon:dot('#e53935'),draggable:true}).addTo(map);tgt.on('drag',mUpd);tgt.on('dragend',()=>tgtGeo(tgt.getLatLng()))}mUpd();tgtGeo(ll)}
 function tgtGeo(ll){geoBuilding(ll);geoLines(ll)}
 function engGeo(ll){geoSlope(ll);if(GEO.linesKey)linesCheck();else geoLines(ll)}
-function setEng(ll,keepDir){if(!keepDir)GEO.roadDir=null;if(eng)eng.setLatLng(ll);else{eng=L.marker(ll,{icon:dot('#1e88e5'),draggable:true}).addTo(map);eng.on('drag',mUpd);eng.on('dragend',()=>engGeo(eng.getLatLng()))}mUpd();engGeo(ll)}
+function setEng(ll,keepDir){if(!keepDir)GEO.roadDir=null;GEO.heading=null;if(eng)eng.setLatLng(ll);else{eng=L.marker(ll,{icon:dot('#1e88e5'),draggable:true}).addTo(map);eng.on('drag',mUpd);eng.on('dragend',()=>engGeo(eng.getLatLng()))}mUpd();engGeo(ll)}
 function mUpd(){
   if(!map)return;if(line){map.removeLayer(line);line=null}
   if(tgt&&eng){const d=map.distance(tgt.getLatLng(),eng.getLatLng());
@@ -650,11 +661,12 @@ function mUpd(){
 // Gabarit approximatif : longueur 10 m, largeur 2,5 m, axe tourelle à 3 m de l'arrière, cabine sur les 2,4 m avant.
 const VEH={L:10,W:2.5,rear:3,cab:2.4};
 let vehLayer=null;
-function vehicleLayer(C,T,modeId,roadDir,preview){
+function vehicleLayer(C,T,modeId,roadDir,preview,fixedA){
   const crs=map.options.crs,pc=crs.project(C),pt=crs.project(T),k=1/Math.cos(C.lat*Math.PI/180); // unités projetées par mètre
   let vx=pt.x-pc.x,vy=pt.y-pc.y;const vn=Math.hypot(vx,vy)||1;vx/=vn;vy/=vn;
   // a = sens de l'avant du véhicule (vers la cabine)
-  let a;
+  let a=fixedA||null;
+  if(!a){
   const lat=!modeId||['lgs','lps','rue'].includes(modeId);
   if(roadDir){a={x:roadDir.x,y:roadDir.y};
     if(modeId==='fav'&&a.x*vx+a.y*vy<0)a={x:-a.x,y:-a.y};
@@ -662,6 +674,8 @@ function vehicleLayer(C,T,modeId,roadDir,preview){
   else if(lat)a={x:-vy,y:vx};
   else if(modeId==='fav')a={x:vx,y:vy};
   else a={x:-vx,y:-vy};
+  }
+  if(!preview)GEO.lastA=a;
   const n={x:-a.y,y:a.x};
   const P=(along,side)=>crs.unproject(L.point(pc.x+(a.x*along+n.x*side)*k,pc.y+(a.y*along+n.y*side)*k));
   const r=-VEH.rear,f=VEH.L-VEH.rear,w=VEH.W/2,c=f-VEH.cab;
@@ -674,10 +688,30 @@ function vehicleLayer(C,T,modeId,roadDir,preview){
   L.circleMarker(C,{radius:5,color:'#fff',weight:2,fillColor:'#ffd400',fillOpacity:1,interactive:false}).addTo(g);
   return g;
 }
+// Rotation manuelle : cap en degrés (0 = nord, sens horaire)
+// coordonnées projetées Leaflet : y vers le nord
+const headVec=b=>({x:Math.sin(b*Math.PI/180),y:Math.cos(b*Math.PI/180)});
+const vecHead=a=>((Math.atan2(a.x,a.y)*180/Math.PI)+360)%360;
+function rotTo(b){
+  if(!eng||!tgt)return;b=((Math.round(b)%360)+360)%360;GEO.heading={b};
+  // configuration déduite de l'orientation : cible devant, derrière ou sur le côté
+  const crs=map.options.crs,pc=crs.project(eng.getLatLng()),pt=crs.project(tgt.getLatLng());
+  let vx=pt.x-pc.x,vy=pt.y-pc.y;const vn=Math.hypot(vx,vy)||1;const a=headVec(b),c=(a.x*vx+a.y*vy)/vn;
+  let m=S.sel;
+  if(c>0.7)m='fav';else if(c<-0.7)m='far';else if(!['lgs','lps','rue'].includes(m))m='lgs';
+  if(m!==S.sel){S.sel=m;S.userSel=true}
+  update();
+}
+function syncRot(){
+  const box=$('rotBox');if(!box)return;const on=!!(eng&&tgt);box.style.display=on?'block':'none';if(!on)return;
+  const b=GEO.heading?GEO.heading.b:(GEO.lastA?Math.round(vecHead(GEO.lastA)):0);
+  $('rotR').value=b;$('rotV').textContent=b+'°'+(GEO.heading?' (manuel)':' (auto)');
+}
 function drawVehicle(){
   if(!map)return;if(vehLayer){map.removeLayer(vehLayer);vehLayer=null}
-  if(!eng||!tgt)return;
-  vehLayer=vehicleLayer(eng.getLatLng(),tgt.getLatLng(),S.sel,GEO.roadDir,false).addTo(map);
+  if(!eng||!tgt){syncRot();return}
+  vehLayer=vehicleLayer(eng.getLatLng(),tgt.getLatLng(),S.sel,GEO.roadDir,false,GEO.heading?headVec(GEO.heading.b):null).addTo(map);
+  syncRot();
 }
 
 function drawRings(){
@@ -689,6 +723,11 @@ function drawRings(){
   rings.push(L.circle(c,{radius:r.mn,color:'#e53935',weight:2,fillColor:'#e53935',fillOpacity:.25}).addTo(map));
 }
 $('bProp').onclick=proposer;
+$('rotM').onclick=()=>rotTo(+$('rotR').value-15);
+$('rotP').onclick=()=>rotTo(+$('rotR').value+15);
+$('rotF').onclick=()=>rotTo(+$('rotR').value+180);
+$('rotA').onclick=()=>{GEO.heading=null;update()};
+$('rotR').oninput=e=>rotTo(+e.target.value);
 $('bTgt').onclick=()=>{tapMode='tgt';$('bTgt').classList.add('on');$('bEng').classList.remove('on')};
 $('bEng').onclick=()=>{tapMode='eng';$('bEng').classList.add('on');$('bTgt').classList.remove('on')};
 $('bGps').onclick=()=>{
