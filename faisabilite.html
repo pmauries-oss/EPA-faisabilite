@@ -171,7 +171,7 @@ select{width:100%;font-size:15px;padding:10px;border-radius:10px;background:#0b0
   <div id="map"></div>
   <p class="note" id="propInfo" style="font-size:14px;color:var(--txt)"></p>
   <div class="mdist" id="mdist">—</div>
-  <p class="note">Anneau autour de la cible pour la configuration retenue : rouge = trop près, vert = zone de travail, orange = gain en appui. Lignes électriques : violet = HTB, orange = HTA, jaune pointillé = BT. Précision GPS de quelques mètres : confirmer au décamètre.</p>
+  <p class="note">Anneau autour de la cible pour la configuration retenue : rouge = trop près, vert = zone de travail, orange = gain en appui. Lignes électriques : violet = HTB, orange = HTA, jaune pointillé = BT. Engin : rectangle rouge, cabine en noir, parc d'échelles en jaune vers la cible, orienté selon la configuration retenue (schéma indicatif). Précision GPS de quelques mètres : confirmer au décamètre.</p>
 </section>
 
 <!-- 4 ENVIRONNEMENT -->
@@ -617,12 +617,12 @@ async function proposer(){
         if((m.id==='lgs'||m.id==='lps')&&sin<0.6)continue;
         if((m.id==='fav'||m.id==='far')&&sin>0.8)continue;
         const r=evalMode(m,D,'tour');if(r.etat!=='ok')continue;
-        const score=Math.min(r.m,3)*2+PREF[m.id]-D*0.05;if(!best||score>best.score)best={score,C,D,m,r,ln}}}}
+        const score=Math.min(r.m,3)*2+PREF[m.id]-D*0.05;if(!best||score>best.score)best={score,C,D,m,r,ln,dir:{x:ux/un,y:uy/un}}}}}
   if(!best){info.textContent='Aucune position sur les voies proches ne convient pour cette hauteur et cette charge.';return}
-  ghost=L.marker(best.C,{icon:L.divIcon({className:'',html:'<div style="font-size:30px;line-height:30px;filter:drop-shadow(0 0 4px #1f6feb)">🚒</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map);
+  ghost=vehicleLayer(best.C,t,best.m.id,best.dir,true).addTo(map);
   map.panTo(best.C);
   info.innerHTML=`Proposé : <b>${best.m.nom}</b>, axe tourelle à ${f(best.D)} m de la cible${best.ln.nom?' ('+best.ln.nom+')':''}${best.ln.larg?', chaussée ≈ '+f(best.ln.larg)+' m':''}. Vérifiez sur la photo : place pour les stabilisateurs, arbres, véhicules garés.<br><button class="btn" id="useProp" style="margin-top:8px;width:100%">🚒 Placer l'engin ici</button>`;
-  $('useProp').onclick=()=>{S.ref='tour';S.sel=best.m.id;S.userSel=true;map.removeLayer(ghost);ghost=null;setEng(best.C,true);info.textContent=`Engin placé : ${best.m.nom}, distance mesurée depuis l'axe tourelle.`};
+  $('useProp').onclick=()=>{S.ref='tour';S.sel=best.m.id;S.userSel=true;map.removeLayer(ghost);ghost=null;GEO.roadDir=best.dir;setEng(best.C,true);info.textContent=`Engin placé : ${best.m.nom}, distance mesurée depuis l'axe tourelle.`};
 }
 
 // ===== Carte =====
@@ -638,7 +638,7 @@ const dot=c=>L.divIcon({className:'',html:`<div style="width:18px;height:18px;bo
 function setTgt(ll){if(tgt)tgt.setLatLng(ll);else{tgt=L.marker(ll,{icon:dot('#e53935'),draggable:true}).addTo(map);tgt.on('drag',mUpd);tgt.on('dragend',()=>tgtGeo(tgt.getLatLng()))}mUpd();tgtGeo(ll)}
 function tgtGeo(ll){geoBuilding(ll);geoLines(ll)}
 function engGeo(ll){geoSlope(ll);if(GEO.linesKey)linesCheck();else geoLines(ll)}
-function setEng(ll){if(eng)eng.setLatLng(ll);else{eng=L.marker(ll,{icon:dot('#1e88e5'),draggable:true}).addTo(map);eng.on('drag',mUpd);eng.on('dragend',()=>engGeo(eng.getLatLng()))}mUpd();engGeo(ll)}
+function setEng(ll,keepDir){if(!keepDir)GEO.roadDir=null;if(eng)eng.setLatLng(ll);else{eng=L.marker(ll,{icon:dot('#1e88e5'),draggable:true}).addTo(map);eng.on('drag',mUpd);eng.on('dragend',()=>engGeo(eng.getLatLng()))}mUpd();engGeo(ll)}
 function mUpd(){
   if(!map)return;if(line){map.removeLayer(line);line=null}
   if(tgt&&eng){const d=map.distance(tgt.getLatLng(),eng.getLatLng());
@@ -646,7 +646,42 @@ function mUpd(){
     $('mdist').textContent=`Distance : ${f(d)} m`;S.d=Math.round(d*10)/10;$('d').value=S.d;update()}
   else{$('mdist').textContent=tgt?'Placer l\'engin (📍 ou toucher)':'Toucher la carte pour placer la cible (aplomb façade)';drawRings()}
 }
+// ===== Engin orienté sur la carte (schéma indicatif) =====
+// Gabarit approximatif : longueur 10 m, largeur 2,5 m, axe tourelle à 3 m de l'arrière, cabine sur les 2,4 m avant.
+const VEH={L:10,W:2.5,rear:3,cab:2.4};
+let vehLayer=null;
+function vehicleLayer(C,T,modeId,roadDir,preview){
+  const crs=map.options.crs,pc=crs.project(C),pt=crs.project(T),k=1/Math.cos(C.lat*Math.PI/180); // unités projetées par mètre
+  let vx=pt.x-pc.x,vy=pt.y-pc.y;const vn=Math.hypot(vx,vy)||1;vx/=vn;vy/=vn;
+  // a = sens de l'avant du véhicule (vers la cabine)
+  let a;
+  const lat=!modeId||['lgs','lps','rue'].includes(modeId);
+  if(roadDir){a={x:roadDir.x,y:roadDir.y};
+    if(modeId==='fav'&&a.x*vx+a.y*vy<0)a={x:-a.x,y:-a.y};
+    if(modeId==='far'&&a.x*vx+a.y*vy>0)a={x:-a.x,y:-a.y};}
+  else if(lat)a={x:-vy,y:vx};
+  else if(modeId==='fav')a={x:vx,y:vy};
+  else a={x:-vx,y:-vy};
+  const n={x:-a.y,y:a.x};
+  const P=(along,side)=>crs.unproject(L.point(pc.x+(a.x*along+n.x*side)*k,pc.y+(a.y*along+n.y*side)*k));
+  const r=-VEH.rear,f=VEH.L-VEH.rear,w=VEH.W/2,c=f-VEH.cab;
+  const col=preview?'#1f6feb':'#e53935',g=L.layerGroup();
+  L.polygon([P(r,-w),P(c,-w),P(c,w),P(r,w)],{color:'#fff',weight:2,fillColor:col,fillOpacity:preview?.45:.75,interactive:false}).addTo(g);
+  L.polygon([P(c,-w),P(f,-w),P(f,w),P(c,w)],{color:'#fff',weight:2,fillColor:'#111',fillOpacity:.85,interactive:false}).addTo(g);
+  // parc d'échelles orienté vers la cible
+  const ladLen=Math.min(vn/k,8);
+  L.polyline([C,crs.unproject(L.point(pc.x+vx*ladLen*k,pc.y+vy*ladLen*k))],{color:'#ffd400',weight:6,opacity:.95,interactive:false}).addTo(g);
+  L.circleMarker(C,{radius:5,color:'#fff',weight:2,fillColor:'#ffd400',fillOpacity:1,interactive:false}).addTo(g);
+  return g;
+}
+function drawVehicle(){
+  if(!map)return;if(vehLayer){map.removeLayer(vehLayer);vehLayer=null}
+  if(!eng||!tgt)return;
+  vehLayer=vehicleLayer(eng.getLatLng(),tgt.getLatLng(),S.sel,GEO.roadDir,false).addTo(map);
+}
+
 function drawRings(){
+  drawVehicle();
   if(!map)return;rings.forEach(r=>map.removeLayer(r));rings=[];
   const r=S.sel&&results[S.sel];if(!tgt||!r||r.ko)return;const c=tgt.getLatLng();
   if(r.mxAppui)rings.push(L.circle(c,{radius:r.mxAppui,color:'#e0a21b',weight:2,dashArray:'5 5',fillOpacity:0}).addTo(map));
